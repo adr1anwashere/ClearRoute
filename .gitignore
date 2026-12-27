@@ -1,0 +1,15 @@
+# Dependencies & reference toolkit (cloned locally via Phase 0)
+reference/
+node_modules/
+.wrangler/
+
+# Environment & secrets (NEVER commit API keys)
+.env
+.env.*
+*.key
+
+# macOS & editor noise
+.DS_Store
+.vscode/
+.idea/
+*.log

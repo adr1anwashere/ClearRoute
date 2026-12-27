@@ -1,0 +1,79 @@
+{
+  "brand": "ClearRoute · Mercer Heights",
+  "networks": [
+    {
+      "name": "clearroute_hub",
+      "front_man": "outing_coordinator",
+      "hocon": "./clearroute_hub.network.json",
+      "description": "Accessible & allergy-safe outing coordinator running a multi-agent browser network across Mercer Heights peer sites with local-only privacy.",
+      "tags": [
+        "agentified-website",
+        "accessibility",
+        "social-good"
+      ],
+      "sample_queries": [
+        "Check my local profile and ask Mercer Modern Museum if Saturday at 16:30 works for a power wheelchair.",
+        "Plan a Saturday afternoon museum visit using my local profile and check for elevator traps.",
+        "Save my verified Saturday museum plan with record IDs."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://clearroute-mercer-museum.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only verified Mercer Heights peer origins in allowed_peers after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clearroute_hub",
+    "front_man": "outing_coordinator",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#9e3018"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clearroute_hub",
+        "front_man": "outing_coordinator",
+        "aliases": [
+          "clearroute_hub",
+          "outing_coordinator"
+        ],
+        "url": "clearroute_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_local_profile",
+      "save_itinerary_plan"
+    ]
+  }
+}

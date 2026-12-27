@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearRoute · Mercer Heights — Editorial NYC Guide Mockup v3</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .cr-shell {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "Segoe UI", Roboto, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .cr-shell.cr-large-text { font-size: 112%; }
+    .cr-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+    .cr-display { font-family: "Didot", "Bodoni MT", "Iowan Old Style", Georgia, "Times New Roman", serif; }
+    .cr-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    /* ============================================================
+       #1 THE NEW YORKER & VINTAGE NYC POCKET CITY GUIDE PALETTE
+       ============================================================ */
+    .cr-shell[data-cr-theme="light"] {
+      --cr-bg: #F4EFE4;             /* Archival warm newsprint paper */
+      --cr-surface: #FCF9F2;        /* Letterpress ivory folio */
+      --cr-surface-2: #EAE2D1;      /* Warm linen secondary */
+      --cr-surface-3: #F7F3E9;      /* Soft parchment inset */
+      --cr-border: #CFC5B0;         /* Antique hairline rule */
+      --cr-border-strong: #1B1917;  /* Crisp editorial ink rule */
+      --cr-ink: #181614;            /* Deep letterpress ink */
+      --cr-muted: #4E4940;          /* Warm graphite */
+      --cr-subtle: #70685B;         /* Archival caption ink */
+      --cr-accent: #9E3018;         /* New Yorker vermilion-brick */
+      --cr-accent-soft: #F9E8E3;    /* Soft editorial blush */
+      --cr-accent-ink: #FFFBF7;
+      --cr-brass: #8C6A2B;          /* Vintage brass accent */
+      --cr-receipt-bg: #FFFDF8;     /* Thermal / letterpress ticket slip */
+      --cr-receipt-edge: #F4EFE4;
+
+      /* Print-style flat editorial shadow */
+      --cr-shadow: 3px 3px 0px rgba(24, 22, 20, 0.08);
+      --cr-shadow-strong: 4px 4px 0px rgba(24, 22, 20, 0.14);
+
+      /* Peer tokens */
+      --mus-stone: #E9E5DC;
+      --mus-stone-line: #D3CEC2;
+      --diner-cream: #FBF4E4;
+      --diner-formica: #F3E5C8;
+      --diner-red: #C8232C;
+      --diner-green: #22543D;
+      --diner-green-soft: #E6F2EC;
+      --diner-chrome-1: #E5E7EB;
+      --diner-chrome-2: #9CA3AF;
+
+      /* 4-verdict semantic tokens (high-contrast print ink) */
+      --v-safe-bg: #E5F3EA;
+      --v-safe-border: #8EC9A6;
+      --v-safe-ink: #11532F;
+      --v-caution-bg: #FDF2DC;
+      --v-caution-border: #E8C074;
+      --v-caution-ink: #804404;
+      --v-blocked-bg: #FCE7E6;
+      --v-blocked-border: #E9A6A4;
+      --v-blocked-ink: #931B1B;
+      --v-unverified-bg: #EAEBF9;
+      --v-unverified-border: #B5BCEB;
+      --v-unverified-ink: #312B8F;
+    }
+
+    .cr-shell[data-cr-theme="dark"] {
+      --cr-bg: #12100E;             /* Late-night reading room */
+      --cr-surface: #1B1815;        /* Warm obsidian folio */
+      --cr-surface-2: #26211C;      /* Dark espresso linen */
+      --cr-surface-3: #161310;      /* Deep ink inset */
+      --cr-border: #3A332A;         /* Muted brass-slate rule */
+      --cr-border-strong: #D6CBB8;  /* Warm cream editorial rule */
+      --cr-ink: #F3EDE2;            /* Archival cream ink */
+      --cr-muted: #BFB6A6;          /* Soft parchment */
+      --cr-subtle: #948B7B;         /* Caption stone */
+      --cr-accent: #E26D53;         /* Warm lamp-lit vermilion */
+      --cr-accent-soft: rgba(226, 109, 83, 0.16);
+      --cr-accent-ink: #170B08;
+      --cr-brass: #D9B468;
+      --cr-receipt-bg: #201C18;
+      --cr-receipt-edge: #12100E;
+
+      --cr-shadow: 3px 3px 0px rgba(0, 0, 0, 0.42);
+      --cr-shadow-strong: 4px 4px 0px rgba(0, 0, 0, 0.55);
+
+      /* Peer tokens */
+      --mus-stone: #1A1F29;
+      --mus-stone-line: #2B3342;
+      --diner-cream: #1D1815;
+      --diner-formica: #2A211B;
+      --diner-red: #E53E3E;
+      --diner-green: #2F855A;
+      --diner-green-soft: rgba(47, 133, 90, 0.18);
+      --diner-chrome-1: #6B7280;
+      --diner-chrome-2: #374151;
+
+      /* 4-verdict semantic tokens */
+      --v-safe-bg: rgba(34, 197, 94, 0.14);
+      --v-safe-border: rgba(74, 222, 128, 0.36);
+      --v-safe-ink: #86EFAC;
+      --v-caution-bg: rgba(245, 158, 11, 0.16);
+      --v-caution-border: rgba(251, 191, 36, 0.38);
+      --v-caution-ink: #FDE047;
+      --v-blocked-bg: rgba(239, 68, 68, 0.16);
+      --v-blocked-border: rgba(248, 113, 113, 0.42);
+      --v-blocked-ink: #FCA5A5;
+      --v-unverified-bg: rgba(129, 140, 248, 0.18);
+      --v-unverified-border: rgba(165, 180, 252, 0.42);
+      --v-unverified-ink: #C7D2FE;
+    }
+
+    .cr-shell { background-color: var(--cr-bg); color: var(--cr-ink); }
+    .cr-muted { color: var(--cr-muted); }
+    .cr-subtle { color: var(--cr-subtle); }
+    .cr-tap { min-height: 40px; }
+
+    /* Classic Editorial Folio Card */
+    .ed-folio {
+      background-color: var(--cr-surface);
+      border: 1.5px solid var(--cr-border-strong);
+      box-shadow: var(--cr-shadow);
+    }
+    .ed-card {
+      background-color: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      box-shadow: var(--cr-shadow);
+    }
+    .ed-inset {
+      background-color: var(--cr-surface-3);
+      border: 1px solid var(--cr-border);
+    }
+
+    /* Iconic Double Editorial Masthead Rule */
+    .ed-double-rule-top {
+      border-top: 3px solid var(--cr-border-strong);
+      padding-top: 3px;
+    }
+    .ed-double-rule-top::before {
+      content: "";
+      display: block;
+      border-top: 1px solid var(--cr-border-strong);
+    }
+    .ed-double-rule-bottom {
+      border-bottom: 3px solid var(--cr-border-strong);
+      padding-bottom: 3px;
+    }
+    .ed-double-rule-bottom::after {
+      content: "";
+      display: block;
+      border-bottom: 1px solid var(--cr-border-strong);
+    }
+
+    /* Authentic Rubber-Ink Stamp */
+    .ed-stamp {
+      display: inline-block;
+      border: 2px solid var(--v-safe-ink);
+      color: var(--v-safe-ink);
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(-2.5deg);
+      border-radius: 3px;
+      background: var(--v-safe-bg);
+    }
+
+    /* Physical Perforated Ticket-Stub Receipt (<safety-receipt>) */
+    .receipt-paper {
+      position: relative;
+      background-color: var(--cr-receipt-bg);
+      border-left: 1.5px solid var(--cr-border-strong);
+      border-right: 1.5px solid var(--cr-border-strong);
+      box-shadow: var(--cr-shadow-strong);
+    }
+    .receipt-saw-top,
+    .receipt-saw-bottom {
+      height: 10px;
+      width: 100%;
+      background-repeat: repeat-x;
+      background-size: 16px 10px;
+    }
+    .receipt-saw-top {
+      background-image: linear-gradient(135deg, var(--cr-receipt-edge) 50%, transparent 50%),
+                        linear-gradient(225deg, var(--cr-receipt-edge) 50%, transparent 50%);
+      border-top: 1.5px solid var(--cr-border-strong);
+    }
+    .receipt-saw-bottom {
+      background-image: linear-gradient(45deg, var(--cr-receipt-edge) 50%, transparent 50%),
+                        linear-gradient(315deg, var(--cr-receipt-edge) 50%, transparent 50%);
+      border-bottom: 1.5px solid var(--cr-border-strong);
+    }
+    .receipt-dash {
+      border-top: 1.5px dashed var(--cr-border);
+    }
+
+    .cr-shell button:focus-visible,
+    .cr-shell input:focus-visible,
+    .cr-shell [tabindex]:focus-visible {
+      outline: 3px solid var(--cr-accent);
+      outline-offset: 2px;
+    }
+
+    .v-safe { background: var(--v-safe-bg); border: 1px solid var(--v-safe-border); color: var(--v-safe-ink); }
+    .v-caution { background: var(--v-caution-bg); border: 1px solid var(--v-caution-border); color: var(--v-caution-ink); }
+    .v-blocked { background: var(--v-blocked-bg); border: 1px solid var(--v-blocked-border); color: var(--v-blocked-ink); }
+    .v-unverified { background: var(--v-unverified-bg); border: 1px solid var(--v-unverified-border); color: var(--v-unverified-ink); }
+
+    .cr-switch {
+      width: 44px; height: 24px; border-radius: 999px; position: relative;
+      background: var(--cr-border); transition: background-color 150ms ease; flex-shrink: 0;
+      border: 1px solid var(--cr-border-strong);
+    }
+    .cr-switch[aria-checked="true"] { background: var(--cr-accent); border-color: var(--cr-accent); }
+    .cr-switch::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+      border-radius: 999px; background: #FFFFFF; transition: transform 150ms ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .cr-switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+    /* Peer 1: Smithsonian */
+    .mus-limestone {
+      background-color: var(--mus-stone);
+      background-image:
+        linear-gradient(to bottom, var(--mus-stone-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--mus-stone-line) 1px, transparent 1px);
+      background-size: 96px 48px;
+    }
+    .smith-banner {
+      position: relative; overflow: hidden; border-radius: 5px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .smith-banner:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,0.28); }
+    .smith-stripe {
+      height: 10px;
+      background: linear-gradient(90deg, #F4A261 0% 18%, #22D3EE 18% 36%, #9B4D96 36% 54%, #E03131 54% 72%, #EB5E28 72% 88%, #F2C14E 88% 100%);
+    }
+    .smith-vertical-word { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.14em; font-weight: 800; }
+
+    /* Peer 2: Retro Diner */
+    .diner-chrome-frame {
+      border: 3px solid transparent;
+      background: linear-gradient(var(--diner-cream), var(--diner-cream)) padding-box,
+                  linear-gradient(135deg, var(--diner-chrome-1), var(--diner-chrome-2), var(--diner-chrome-1)) border-box;
+    }
+    .diner-neon {
+      color: #FFF4EC;
+      text-shadow: 0 0 6px rgba(255, 86, 64, 0.9), 0 0 18px rgba(220, 38, 38, 0.75);
+      letter-spacing: 0.22em;
+    }
+    .diner-letterboard {
+      background: repeating-linear-gradient(to bottom, #16181C 0px, #16181C 5px, #0F1114 5px, #0F1114 7px);
+      border: 4px solid #C0C5CE;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.2);
+      color: #F4F4F0;
+    }
+    .diner-counter-stripe {
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #D4D7DD 0px, #D4D7DD 18px, #9CA3AF 18px, #9CA3AF 20px, #F3F4F6 20px, #F3F4F6 36px);
+    }
+
+    /* Peer 3: NYC Subway + Singapore Exits */
+    .mta-railing {
+      background: linear-gradient(180deg, #0D7A72 0%, #095C56 100%);
+      border: 3px solid #06423D;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 10px 26px rgba(0,0,0,0.26);
+    }
+    .mta-enamel-sign {
+      background: #0A0C0F; color: #FFFFFF; border: 2px solid #232A33;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .mta-circle {
+      width: 30px; height: 30px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; line-height: 1; flex-shrink: 0;
+    }
+    .mta-circle-sm {
+      width: 22px; height: 22px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; line-height: 1; flex-shrink: 0;
+    }
+    .mta-wheelchair-sq {
+      width: 28px; height: 28px; border-radius: 4px; background: #0057B8; color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sg-exit-badge {
+      background: #F5C518; color: #111317; font-weight: 900; border-radius: 4px;
+      padding: 2px 7px; font-size: 11px; letter-spacing: 0.03em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cr-shell, .cr-switch, .cr-switch::after, .smith-banner { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] m-0 p-0 antialiased">
+  <div id="app" class="cr-shell min-h-screen" data-cr-theme="light">
+
+    <!-- ================================================================== -->
+    <!-- TOP PREVIEW SWITCHER BAR                                           -->
+    <!-- ================================================================== -->
+    <div style="background: var(--cr-surface-2); border-bottom: 1px solid var(--cr-border);" class="px-3 sm:px-5 py-2">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5" role="tablist" aria-label="Switch Mercer Heights Website Preview">
+          <span class="text-xs font-bold uppercase tracking-wider cr-subtle mr-1 hidden md:inline">4 Live Origins:</span>
+          <button type="button" data-site-tab="hub" role="tab" aria-selected="true"
+            class="site-tab cr-tap px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--cr-accent);"></span>
+            ClearRoute Hub <span class="opacity-70 hidden sm:inline">(NYC Press Guide)</span>
+          </button>
+          <button type="button" data-site-tab="museum" role="tab" aria-selected="false"
+            class="site-tab cr-tap px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-sm" style="background: #E03131;"></span>
+            Peer 1: Museum
+          </button>
+          <button type="button" data-site-tab="kitchen" role="tab" aria-selected="false"
+            class="site-tab cr-tap px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-sm" style="background: #C8232C;"></span>
+            Peer 2: Retro Diner
+          </button>
+          <button type="button" data-site-tab="transit" role="tab" aria-selected="false"
+            class="site-tab cr-tap px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: #0B6B64;"></span>
+            Peer 3: NYC Transit
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-text-size" aria-pressed="false" title="Toggle Larger Text"
+            class="cr-tap px-2.5 py-1.5 rounded-md text-xs font-bold border transition cursor-pointer"
+            style="background: var(--cr-surface); border-color: var(--cr-border-strong); color: var(--cr-ink);">
+            A+
+          </button>
+          <div class="inline-flex rounded-md p-0.5 border" style="background: var(--cr-surface); border-color: var(--cr-border-strong);" role="group" aria-label="Color Theme">
+            <button type="button" data-theme-mode="light" class="theme-btn px-2.5 py-1.5 rounded text-xs font-bold transition cursor-pointer">Light</button>
+            <button type="button" data-theme-mode="dark" class="theme-btn px-2.5 py-1.5 rounded text-xs font-bold transition cursor-pointer">Dark</button>
+            <button type="button" data-theme-mode="system" class="theme-btn px-2.5 py-1.5 rounded text-xs font-bold transition cursor-pointer">System</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: CLEARROUTE HUB — THE NEW YORKER & VINTAGE NYC POCKET GUIDE -->
+    <!-- ================================================================== -->
+    <div id="view-hub" class="site-view">
+
+      <!-- Iconic Editorial Masthead -->
+      <header class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-3">
+        <!-- Top Edition Dateline -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-[11px] sm:text-xs cr-mono uppercase tracking-[0.14em] cr-muted">
+          <span>VOL. I · MERCER HEIGHTS EDITION · SAT. DEC 27</span>
+          <span class="hidden sm:inline">OPEN AGENTIC WEB · ZERO-SERVER PRIVACY</span>
+          <span>PRICE: $0 · BYOK / OPENROUTER</span>
+        </div>
+
+        <div class="ed-double-rule-top"></div>
+
+        <!-- Centered New Yorker–Inspired Masthead -->
+        <div class="py-4 sm:py-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="hidden md:block w-52 text-xs cr-serif italic cr-muted leading-snug">
+            “Verified step-free routes &amp; honest allergen ledgers—straight from each venue’s own agent.”
+          </div>
+
+          <div class="text-center space-y-1">
+            <div class="text-[11px] cr-mono uppercase tracking-[0.28em] font-bold" style="color: var(--cr-accent);">
+              THE MERCER HEIGHTS
+            </div>
+            <h1 class="cr-display text-4xl sm:text-5xl font-normal tracking-[0.09em] uppercase leading-none">
+              CLEARROUTE
+            </h1>
+            <p class="cr-serif italic text-xs sm:text-sm cr-muted pt-0.5">
+              A Pocket Accessibility &amp; Allergy Dispatch for New York’s Open Agentic Web
+            </p>
+          </div>
+
+          <div class="flex md:justify-end justify-center md:w-52">
+            <button type="button" id="btn-ai-connect"
+              class="cr-tap px-3 py-2 text-xs font-bold inline-flex items-center gap-2 transition cursor-pointer"
+              style="background: var(--cr-surface); border: 1.5px solid var(--cr-border-strong); color: var(--cr-ink); box-shadow: var(--cr-shadow);">
+              <span id="ai-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #D97706;"></span>
+              <span id="ai-label" class="text-left leading-tight">Instant Mode · Connect OpenRouter</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ed-double-rule-bottom"></div>
+      </header>
+
+      <!-- Main 3-Column Editorial Dispatch Workspace -->
+      <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- ============================================================ -->
+        <!-- COLUMN I: PRIVATE POCKET PROFILE FOLIO (3 cols)              -->
+        <!-- ============================================================ -->
+        <aside class="lg:col-span-3 ed-folio p-4 sm:p-5 space-y-5" aria-label="Your Private Profile">
+          <div class="flex items-start justify-between gap-2 pb-3" style="border-bottom: 1.5px solid var(--cr-border-strong);">
+            <div>
+              <div class="cr-mono text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--cr-accent);">Section I · Pocket Card</div>
+              <h2 class="cr-serif text-xl font-bold tracking-tight mt-0.5">Your Private Profile</h2>
+              <p class="text-xs cr-muted mt-0.5 leading-snug">Kept strictly in this browser. Never uploaded to any server.</p>
+            </div>
+            <span class="ed-stamp shrink-0">LOCAL · 0B</span>
+          </div>
+
+          <!-- Mobility -->
+          <section class="space-y-2.5">
+            <h3 class="cr-mono text-[11px] font-bold uppercase tracking-[0.14em] cr-subtle">Mobility &amp; Physical Access</h3>
+            <div class="flex flex-wrap gap-1.5" id="mobility-pills"></div>
+
+            <div class="pt-2 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="roll-slider" class="cr-serif font-bold">Max Rolling Distance</label>
+                <span id="roll-readout" class="cr-mono font-extrabold px-2 py-0.5" style="background: var(--cr-surface-2); border: 1px solid var(--cr-border-strong);">400m</span>
+              </div>
+              <input id="roll-slider" type="range" min="150" max="850" step="50" value="400" class="w-full cursor-pointer" style="accent-color: var(--cr-accent);" />
+              <div class="flex justify-between text-[11px] cr-mono cr-subtle"><span>150m</span><span>500m</span><span>850m</span></div>
+            </div>
+          </section>
+
+          <!-- Allergies -->
+          <section class="space-y-2.5 pt-3.5" style="border-top: 1px solid var(--cr-border);">
+            <h3 class="cr-mono text-[11px] font-bold uppercase tracking-[0.14em] cr-subtle">Severe Allergies</h3>
+            <div class="flex flex-wrap gap-1.5" id="allergy-pills"></div>
+
+            <div class="ed-inset p-3 flex items-center justify-between gap-3 mt-2">
+              <div>
+                <div class="text-xs font-extrabold">Strict Cross-Contamination</div>
+                <div class="text-xs cr-muted">Block shared fryers &amp; griddles</div>
+              </div>
+              <button type="button" id="toggle-strict-fryer" role="switch" aria-checked="true" aria-label="Strict Cross-Contamination" class="cr-switch cursor-pointer"></button>
+            </div>
+          </section>
+
+          <!-- Custom Other -->
+          <section class="space-y-2.5 pt-3.5" style="border-top: 1px solid var(--cr-border);">
+            <div class="flex items-center justify-between gap-1">
+              <h3 class="cr-mono text-[11px] font-bold uppercase tracking-[0.14em] cr-subtle">Other (Custom Need)</h3>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 v-unverified">Never guesses</span>
+            </div>
+            <form id="other-form" class="flex gap-1.5">
+              <input id="other-input" type="text" placeholder="Mustard, Latex, Quiet room..."
+                class="cr-tap flex-1 min-w-0 px-2.5 py-1.5 text-xs border"
+                style="background: var(--cr-surface-3); border-color: var(--cr-border-strong); color: var(--cr-ink);" />
+              <button type="submit" class="cr-tap px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider shrink-0 cursor-pointer"
+                style="background: var(--cr-border-strong); color: var(--cr-surface);">Add</button>
+            </form>
+            <div id="custom-tags" class="flex flex-wrap gap-1.5"></div>
+          </section>
+
+          <!-- Budget & Companion -->
+          <section class="space-y-2.5 pt-3.5" style="border-top: 1px solid var(--cr-border);">
+            <div class="flex items-center justify-between text-xs">
+              <label for="budget-slider" class="cr-serif font-bold">Outing Budget (2 guests)</label>
+              <span id="budget-readout" class="cr-mono font-extrabold px-2 py-0.5" style="background: var(--cr-surface-2); border: 1px solid var(--cr-border-strong);">$80</span>
+            </div>
+            <input id="budget-slider" type="range" min="40" max="140" step="10" value="80" class="w-full cursor-pointer" style="accent-color: var(--cr-accent);" />
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span class="text-xs font-bold">Apply Free Companion Pass</span>
+              <button type="button" id="toggle-companion" role="switch" aria-checked="true" aria-label="Apply Free Companion Pass" class="cr-switch cursor-pointer"></button>
+            </div>
+          </section>
+        </aside>
+
+        <!-- ============================================================ -->
+        <!-- COLUMN II: THE SATURDAY DISPATCH (6 cols)                    -->
+        <!-- ============================================================ -->
+        <section class="lg:col-span-6 space-y-6 min-w-0">
+
+          <!-- Editorial Inquiry Desk -->
+          <div class="ed-folio p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1px solid var(--cr-border);">
+              <div>
+                <div class="cr-mono text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--cr-accent);">Section II · Outing Desk</div>
+                <h2 class="cr-serif text-xl font-bold tracking-tight">Plan Your Mercer Heights Afternoon</h2>
+              </div>
+              <span class="cr-mono text-[11px] cr-subtle uppercase">4-Agent Browser Graph</span>
+            </div>
+
+            <form id="planner-form" class="flex flex-col sm:flex-row gap-2">
+              <input id="planner-input" data-agent-check="input" type="text"
+                value="Plan a relaxed Saturday afternoon (1–6:30 PM) with museum + retro diner using my profile."
+                class="cr-tap flex-1 min-w-0 px-3.5 py-2.5 text-sm border"
+                style="background: var(--cr-surface-3); border-color: var(--cr-border-strong); color: var(--cr-ink);" />
+              <button type="submit" data-agent-check="send"
+                class="cr-tap px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.12em] shrink-0 cursor-pointer transition"
+                style="background: var(--cr-accent); color: var(--cr-accent-ink); border: 1.5px solid var(--cr-border-strong);">
+                Dispatch Agents →
+              </button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="cr-serif italic text-xs cr-muted">Quick inquiries:</span>
+              <button type="button" data-demo="saturday" class="px-2.5 py-1 text-xs font-bold border cursor-pointer"
+                style="background: var(--cr-surface-3); border-color: var(--cr-border); color: var(--cr-ink);">Saturday Outing ($80)</button>
+              <button type="button" data-demo="mustard" class="px-2.5 py-1 text-xs font-bold border cursor-pointer"
+                style="background: var(--cr-surface-3); border-color: var(--cr-border); color: var(--cr-ink);">Test "Mustard" → UNVERIFIED</button>
+              <button type="button" data-demo="relaxed-fryer" class="px-2.5 py-1 text-xs font-bold border cursor-pointer"
+                style="background: var(--cr-surface-3); border-color: var(--cr-border); color: var(--cr-ink);">Compare Shared Fryer</button>
+            </div>
+          </div>
+
+          <!-- Editor's Safety Notes (Traps Caught — New Yorker Editorial Callout Style) -->
+          <div class="ed-card p-4 sm:p-5 space-y-3" style="border-left: 5px solid var(--cr-accent);">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1px solid var(--cr-border);">
+              <div>
+                <div class="cr-mono text-[11px] uppercase tracking-[0.16em] font-bold cr-subtle">Editor’s Safety Notes</div>
+                <h2 class="cr-serif text-lg font-bold">Traps Caught Before You Step Out</h2>
+              </div>
+              <span id="traps-count" class="cr-mono text-xs font-bold px-2.5 py-0.5 v-caution">3 active</span>
+            </div>
+            <div id="traps-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Curated NYC Pocket Guide Itinerary -->
+          <div class="ed-folio p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2 pb-3" style="border-bottom: 2px solid var(--cr-border-strong);">
+              <div>
+                <div class="cr-mono text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--cr-accent);">Curated Schedule · Saturday</div>
+                <h2 class="cr-serif text-2xl font-bold tracking-tight mt-0.5">Verified Afternoon Itinerary</h2>
+              </div>
+              <div class="text-right">
+                <div id="budget-summary" class="cr-mono text-base font-extrabold">$70 / $80</div>
+                <div id="budget-status" class="cr-serif italic text-xs font-semibold" style="color: var(--v-safe-ink);">$10 under budget</div>
+              </div>
+            </div>
+
+            <div id="itinerary-steps" class="space-y-4"></div>
+          </div>
+
+          <!-- Live Kitchen Ledger -->
+          <div class="ed-card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1px solid var(--cr-border);">
+              <div>
+                <div class="cr-mono text-[11px] uppercase tracking-[0.15em] font-bold cr-subtle">Live Deterministic Check</div>
+                <h3 class="cr-serif text-lg font-bold">Linden St. Diner — Kitchen Ledger</h3>
+              </div>
+              <button type="button" data-site-tab="kitchen" class="cr-mono text-xs font-bold uppercase tracking-wider underline cursor-pointer" style="color: var(--cr-accent);">
+                Visit Diner Peer →
+              </button>
+            </div>
+            <div id="dish-matrix" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- COLUMN III: PHYSICAL PERFORATED <safety-receipt> TICKET STUB -->
+        <!-- ============================================================ -->
+        <aside class="lg:col-span-3" aria-label="Safety and Provenance Receipt">
+          <div class="receipt-saw-top"></div>
+          <div class="receipt-paper px-4 sm:px-5 py-4 space-y-4">
+
+            <!-- Monospace Ticket Receipt Header -->
+            <div class="text-center space-y-1 pb-3 receipt-dash" style="border-top: none; border-bottom: 1.5px dashed var(--cr-border);">
+              <div class="cr-mono text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--cr-accent);">
+                &lt;safety-receipt&gt;
+              </div>
+              <h2 class="cr-mono text-sm font-black uppercase tracking-[0.14em]">
+                CLEARROUTE PROVENANCE
+              </h2>
+              <div class="cr-mono text-[11px] cr-subtle">
+                MERCER HEIGHTS · MVP 0.3 · #CR-2612
+              </div>
+            </div>
+
+            <!-- Verdict Tally Ledger -->
+            <div id="receipt-summary" class="grid grid-cols-2 gap-1.5 text-xs cr-mono"></div>
+
+            <div class="receipt-dash pt-3 space-y-2.5">
+              <div class="flex items-center justify-between cr-mono text-[11px] uppercase tracking-wider cr-subtle font-bold">
+                <span>CITED RECORD</span>
+                <span>VERDICT</span>
+              </div>
+              <div id="receipt-records" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Privacy & Verification Stamp Footer -->
+            <div class="receipt-dash pt-3.5 space-y-3">
+              <div class="cr-mono text-[11px] space-y-1 cr-muted">
+                <div class="flex justify-between"><span>PRIVATE PROFILE SENT</span><strong style="color: var(--v-safe-ink);">0 BYTES</strong></div>
+                <div class="flex justify-between"><span>SILENT BOOKINGS</span><strong style="color: var(--v-safe-ink);">BLOCKED</strong></div>
+                <div class="flex justify-between"><span>LLM SAFETY OVERRIDE</span><strong style="color: var(--v-safe-ink);">FORBIDDEN</strong></div>
+              </div>
+
+              <div class="text-center pt-1">
+                <span class="ed-stamp">✓ VERIFIED BY CODE · OPEN WEB</span>
+              </div>
+              <p class="cr-serif italic text-[11px] text-center cr-subtle">
+                Reusable zero-dependency Web Component from our open-source repo.
+              </p>
+            </div>
+          </div>
+          <div class="receipt-saw-bottom"></div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: PEER 1 — MERCER MODERN MUSEUM (SMITHSONIAN INSPIRED)       -->
+    <!-- ================================================================== -->
+    <div id="view-museum" class="site-view hidden">
+      <div class="mus-limestone py-8 sm:py-10 px-4 sm:px-6" style="border-bottom: 2px solid var(--mus-stone-line);">
+        <div class="max-w-6xl mx-auto space-y-7">
+          <div class="ed-card rounded-xl px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs cr-mono font-bold uppercase tracking-widest cr-subtle">
+                <span style="color: #E03131;">✳</span> mercer-museum.pages.dev · Independent Agentic Site
+              </div>
+              <h1 class="cr-serif text-2xl sm:text-4xl font-bold tracking-tight mt-1">Mercer Modern Museum</h1>
+              <p class="text-xs sm:text-sm cr-muted mt-1">Institute of Art &amp; Civic Design · 412 Mercer Avenue · Open Daily 10 AM – 6 PM</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold v-safe">✓ Open Agentic Web Ready</span>
+              <button type="button" data-site-tab="hub" class="cr-tap px-3.5 py-2 rounded-md text-xs font-bold cursor-pointer"
+                style="background: var(--cr-accent); color: var(--cr-accent-ink);">← Back to ClearRoute</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+            <button type="button" data-banner="visit" class="smith-banner text-left flex flex-col h-72 sm:h-80 cursor-pointer border-0 p-0">
+              <div class="smith-stripe w-full"></div>
+              <div class="flex-1 w-full p-4 flex items-end justify-between relative" style="background: linear-gradient(155deg, #272E3B 0%, #3F282C 55%, #1E242E 100%);">
+                <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" viewBox="0 0 200 240" preserveAspectRatio="none">
+                  <path d="M120 20 C160 80, 170 150, 110 230 C80 160, 90 90, 120 20Z" fill="#E03131"/>
+                  <path d="M90 50 C125 100, 130 160, 85 230 C60 175, 65 110, 90 50Z" fill="#F2C14E"/>
+                </svg>
+                <span class="smith-vertical-word text-white text-2xl sm:text-3xl z-10">VISIT</span>
+                <div class="z-10 text-right text-white/90 text-xs leading-snug"><div class="font-bold">East Ramp</div><div class="opacity-80">108cm entry</div></div>
+              </div>
+              <div class="w-full px-4 py-3.5 text-white flex items-center justify-between" style="background: #E03131;">
+                <span class="cr-serif text-sm font-semibold">✳ Mercer Modern</span><span class="cr-mono text-[11px] bg-black/20 px-1.5 py-0.5 rounded">ENT-01</span>
+              </div>
+            </button>
+
+            <button type="button" data-banner="access" class="smith-banner text-left flex flex-col h-72 sm:h-80 cursor-pointer border-0 p-0">
+              <div class="smith-stripe w-full"></div>
+              <div class="flex-1 w-full p-4 flex items-end justify-between relative" style="background: linear-gradient(155deg, #242C3D 0%, #3E3347 55%, #19202D 100%);">
+                <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 200 240" preserveAspectRatio="none">
+                  <circle cx="135" cy="95" r="65" fill="#EB5E28"/><circle cx="120" cy="145" r="45" fill="#22D3EE"/>
+                </svg>
+                <span class="smith-vertical-word text-white text-2xl sm:text-3xl z-10">ACCESS</span>
+                <div class="z-10 text-right text-white/95 text-xs leading-snug"><div class="font-bold text-amber-200">⚠ 4 PM Lift</div><div class="opacity-85">Floor 2 maint.</div></div>
+              </div>
+              <div class="w-full px-4 py-3.5 text-white flex items-center justify-between" style="background: #E85D2A;">
+                <span class="cr-serif text-sm font-semibold">✳ Mercer Modern</span><span class="cr-mono text-[11px] bg-black/20 px-1.5 py-0.5 rounded">ELV-02</span>
+              </div>
+            </button>
+
+            <button type="button" data-banner="companion" class="smith-banner text-left flex flex-col h-72 sm:h-80 cursor-pointer border-0 p-0">
+              <div class="smith-stripe w-full"></div>
+              <div class="flex-1 w-full p-4 flex items-end justify-between relative" style="background: linear-gradient(155deg, #2D2A24 0%, #4A3E26 55%, #1E1C18 100%);">
+                <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 200 240" preserveAspectRatio="none">
+                  <rect x="75" y="30" width="100" height="160" rx="50" fill="#F2C14E"/><circle cx="125" cy="120" r="38" fill="#E03131"/>
+                </svg>
+                <span class="smith-vertical-word text-white text-2xl sm:text-3xl z-10">ENGAGE</span>
+                <div class="z-10 text-right text-white/95 text-xs leading-snug"><div class="font-bold">Free Pass</div><div class="opacity-85">Companion $0</div></div>
+              </div>
+              <div class="w-full px-4 py-3.5 text-[#1A160B] flex items-center justify-between" style="background: #F0C42D;">
+                <span class="cr-serif text-sm font-bold">✳ Mercer Modern</span><span class="cr-mono text-[11px] bg-black/15 px-1.5 py-0.5 rounded font-bold">PASS-03</span>
+              </div>
+            </button>
+
+            <button type="button" data-banner="quiet" class="smith-banner text-left flex flex-col h-72 sm:h-80 cursor-pointer border-0 p-0">
+              <div class="smith-stripe w-full"></div>
+              <div class="flex-1 w-full p-4 flex items-end justify-between relative" style="background: linear-gradient(155deg, #16303B 0%, #1F4E5F 55%, #11222A 100%);">
+                <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 200 240" preserveAspectRatio="none">
+                  <path d="M50 180 Q120 40 190 120 L190 240 L50 240 Z" fill="#0CA6A6"/><circle cx="130" cy="80" r="32" fill="#F4A261"/>
+                </svg>
+                <span class="smith-vertical-word text-white text-2xl sm:text-3xl z-10">QUIET</span>
+                <div class="z-10 text-right text-white/95 text-xs leading-snug"><div class="font-bold">Room 1B</div><div class="opacity-85">Power &amp; rest</div></div>
+              </div>
+              <div class="w-full px-4 py-3.5 text-white flex items-center justify-between" style="background: #0CA6A6;">
+                <span class="cr-serif text-sm font-semibold">✳ Mercer Modern</span><span class="cr-mono text-[11px] bg-black/20 px-1.5 py-0.5 rounded">SEN-04</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="ed-card rounded-xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span id="mus-detail-id" class="cr-mono text-xs font-extrabold px-2 py-0.5 rounded" style="background: var(--cr-surface-2);">MUS-ELV-02</span>
+                <span id="mus-detail-badge" class="text-xs font-bold px-2 py-0.5 rounded-full v-caution">⚠ CAUTION</span>
+              </div>
+              <h2 id="mus-detail-title" class="cr-serif text-xl font-bold">South Gallery Elevator Maintenance — 4:00 PM Saturday</h2>
+              <p id="mus-detail-body" class="text-xs sm:text-sm cr-muted leading-relaxed">
+                Scheduled inspection closes Floor 2 lift at 4:00 PM Saturday. ClearRoute automatically schedules museum visits between 1:00–3:45 PM via the East Step-Free Ramp (108cm doors).
+              </p>
+            </div>
+            <div class="text-xs cr-mono cr-muted space-y-1">
+              <div>Bridge Read: <strong>check_museum_access</strong></div>
+              <div>Bridge Write: <strong>hold_timed_entry</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: PEER 2 — LINDEN ST. DINER (RETRO 1975 NYC DINER)           -->
+    <!-- ================================================================== -->
+    <div id="view-kitchen" class="site-view hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div class="diner-chrome-frame rounded-2xl overflow-hidden shadow-xl">
+          <div class="px-6 py-6 sm:px-8 sm:py-7" style="background: linear-gradient(135deg, #4B1D14 0%, #7A2E1E 55%, #3C1610 100%);">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="text-xs cr-mono font-bold uppercase tracking-widest text-amber-200/90">linden-diner.pages.dev · Est. 1975 · Independent Agentic Site</div>
+                <div class="inline-block px-4 py-1.5 rounded-lg border-2 border-red-400/70 bg-black/45">
+                  <h1 class="diner-neon text-2xl sm:text-3xl font-black uppercase">LINDEN ST. DINER</h1>
+                </div>
+                <p class="text-xs sm:text-sm text-amber-100/90 pt-1">188 Linden &amp; Bleecker · Classic Corner Diner with Full Allergen &amp; Fryer Transparency</p>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-400/50">✓ Open Agentic Web Ready</span>
+                <button type="button" data-site-tab="hub" class="cr-tap px-3.5 py-2 rounded-md text-xs font-bold cursor-pointer bg-amber-100 text-stone-900">← Back to ClearRoute</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="diner-counter-stripe"></div>
+
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6" style="background: var(--diner-cream);">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="diner-letterboard rounded-lg p-5 space-y-3">
+                <div class="text-center pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                  <div class="cr-mono text-sm font-black tracking-[0.25em] uppercase text-white">ALLERGEN-SAFE BOARD</div>
+                  <div class="cr-mono text-[11px] tracking-[0.18em] text-amber-300 mt-0.5">DEDICATED STATION A · ZERO SHARED FRYER</div>
+                </div>
+                <ul class="cr-mono text-xs space-y-2.5 tracking-wider">
+                  <li class="flex justify-between gap-2"><span>HERB ROASTED SALMON</span><span class="text-emerald-300 font-bold">$23</span></li>
+                  <li class="flex justify-between gap-2"><span>CHARRED SQUASH SKILLET</span><span class="text-emerald-300 font-bold">$20</span></li>
+                  <li class="flex justify-between gap-2 opacity-60 line-through"><span>CRISPY CHICKPEA BOWL</span><span class="text-red-300">FRYER #2</span></li>
+                </ul>
+                <div class="pt-2 text-[11px] cr-mono text-amber-200/90 text-center" style="border-top: 1px solid rgba(255,255,255,0.18);">ASK ABOUT CUSTOM ALLERGIES · WE NEVER GUESS</div>
+              </div>
+
+              <div class="rounded-xl p-4 space-y-2" style="background: var(--diner-green-soft); border: 2px solid var(--diner-green);">
+                <div class="flex items-center justify-between">
+                  <span class="cr-mono text-xs font-extrabold" style="color: var(--diner-green);">KIT-ACC-01 · BOOTH &amp; COUNTER</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full v-safe">✓ VERIFIED SAFE</span>
+                </div>
+                <h3 class="text-sm font-extrabold">Step-Free Entry &amp; Wide Wheelchair Tables</h3>
+                <p class="text-xs cr-muted leading-relaxed">Zero-step corner entry (102cm), 4 accessible green-vinyl corner tables (74cm knee clearance), and ground-floor single-user accessible restroom.</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="pb-2" style="border-bottom: 2px solid var(--diner-chrome-2);">
+                <h2 class="cr-serif text-xl font-bold">Kitchen &amp; Fryer Transparency Menu</h2>
+                <p class="text-xs cr-muted">Published directly to ClearRoute agents — shared fryers are explicitly flagged.</p>
+              </div>
+              <div class="space-y-3">
+                <div class="ed-card rounded-xl p-4 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap"><h3 class="text-sm font-extrabold">Crispy Chickpea &amp; Herb Bowl</h3><span class="cr-mono text-xs font-bold">$19</span><span class="text-xs font-bold px-2 py-0.5 rounded-full v-blocked">✕ SHARED FRYER: SESAME</span></div>
+                  <p class="text-xs cr-muted">Recipe has no nuts or sesame, <strong>but</strong> cooked in Fryer #2 alongside sesame-crusted tofu.</p>
+                  <div class="cr-mono text-xs cr-subtle">Record: KIT-DISH-02 · shared_fryer_allergens: ["sesame", "gluten"]</div>
+                </div>
+                <div class="ed-card rounded-xl p-4 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap"><h3 class="text-sm font-extrabold">Herb Roasted Salmon &amp; Greens Plate</h3><span class="cr-mono text-xs font-bold">$23</span><span class="text-xs font-bold px-2 py-0.5 rounded-full v-safe">✓ DEDICATED STATION A</span></div>
+                  <p class="text-xs cr-muted">Prepared on nut-free, sesame-free, dairy-free, gluten-free Station A with dedicated pans and utensils.</p>
+                  <div class="cr-mono text-xs cr-subtle">Record: KIT-DISH-04 · dedicated_prep_surface: true</div>
+                </div>
+                <div class="ed-card rounded-xl p-4 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap"><h3 class="text-sm font-extrabold">Charred Squash &amp; Quinoa Skillet</h3><span class="cr-mono text-xs font-bold">$20</span><span class="text-xs font-bold px-2 py-0.5 rounded-full v-safe">✓ DEDICATED STATION A</span></div>
+                  <p class="text-xs cr-muted">100% plant-based skillet cooked on dedicated allergen-free flat-top Station A.</p>
+                  <div class="cr-mono text-xs cr-subtle">Record: KIT-DISH-05 · dedicated_prep_surface: true</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: PEER 3 — MERCER METRO ACCESS (NYC MTA + SINGAPORE EXITS)   -->
+    <!-- ================================================================== -->
+    <div id="view-transit" class="site-view hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div class="mta-railing rounded-2xl p-3 sm:p-5 space-y-4">
+          <div class="mta-enamel-sign rounded-lg p-5 sm:p-7 space-y-4">
+            <div class="w-full h-[2px] bg-white/95"></div>
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="space-y-3">
+                <div>
+                  <div class="text-xs cr-mono text-slate-300 uppercase tracking-widest mb-1">mercer-transit.pages.dev · Open Agentic Transit Board</div>
+                  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Mercer Heights<br/>42–46 St Access Hub</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="mta-circle" style="background: #EE352E; color: #FFFFFF;">1</span>
+                  <span class="mta-circle" style="background: #EE352E; color: #FFFFFF;">2</span>
+                  <span class="mta-circle" style="background: #00933C; color: #FFFFFF;">4</span>
+                  <span class="mta-circle" style="background: #00933C; color: #FFFFFF;">5</span>
+                  <span class="mta-circle" style="background: #FCCC0A; color: #111317;">N</span>
+                  <span class="mta-circle" style="background: #FCCC0A; color: #111317;">Q</span>
+                  <span class="mta-circle" style="background: #2850AD; color: #FFFFFF;">A</span>
+                  <span class="mta-circle" style="background: #2850AD; color: #FFFFFF;">C</span>
+                  <span class="mta-circle" style="background: #FF6319; color: #FFFFFF;">M</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ml-1" style="background: #0057B8; color: #FFFFFF;">M14-A SHUTTLE</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-2 text-sm sm:text-base font-semibold text-white">
+                  <span class="mta-wheelchair-sq" aria-label="Wheelchair Accessible">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="4.5" r="2"/><path d="M10.5 8h2l.6 4h4.4a1 1 0 0 1 .95.68l1.4 4.2a1 1 0 1 1-1.9.64L16.8 14H12a1 1 0 0 1-.99-.85L10.5 8z"/><path d="M9.5 11.5a4.5 4.5 0 1 0 5.3 6.2 1 1 0 1 1 1.78.9A6.5 6.5 0 1 1 8.5 9.65a1 1 0 0 1 1 1.85z"/></svg>
+                  </span>
+                  <span>Step-Free Lift &amp; Low-Floor Ramp at</span>
+                  <span class="sg-exit-badge">EXIT B · MERCER PLAZA</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/50">✓ Open Agentic Web Ready</span>
+                <button type="button" data-site-tab="hub" class="cr-tap px-3.5 py-2 rounded-md text-xs font-bold cursor-pointer bg-white text-black">← Back to ClearRoute</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="mta-enamel-sign rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2"><span class="sg-exit-badge">EXIT B</span><span class="text-sm font-bold text-white">M14-A Low-Floor Shuttle</span></div>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/50">✓ RAMP LIVE</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Boards step-free outside <strong>Mercer Modern East Plaza (Exit B)</strong> → drops <strong>110m</strong> from Linden St. Diner. Next departure: <strong class="text-white">3:45 PM ($3/rider)</strong>.</p>
+              <div class="cr-mono text-xs text-slate-400">Record: TRN-M14-A · 2 wheelchair securement bays</div>
+            </div>
+
+            <div class="mta-enamel-sign rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-extrabold bg-red-600 text-white">EXIT A</span><span class="text-sm font-bold text-white">Subway Lift EL-409</span></div>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-500/50">✕ OUT OF SERVICE</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Street-to-platform elevator <strong>EL-409</strong> is under repair until Sunday 6:00 AM. Agents reroute guests to surface <strong>M14-A Shuttle at Exit B</strong>.</p>
+              <div class="cr-mono text-xs text-slate-400">Record: TRN-ELV-409 · status: out_of_service</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL: CROSS-ORIGIN CONSENT CARD / CONFIRMATION DIALOG             -->
+    <!-- ================================================================== -->
+    <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(18, 16, 14, 0.72); backdrop-filter: blur(2px);">
+      <div role="dialog" aria-modal="true" class="ed-folio max-w-md w-full p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3 pb-2" style="border-bottom: 1.5px solid var(--cr-border-strong);">
+          <div>
+            <div id="modal-eyebrow" class="cr-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--cr-accent);"></div>
+            <h3 id="modal-title" class="cr-serif text-lg font-bold mt-0.5"></h3>
+          </div>
+          <button type="button" id="modal-close" aria-label="Close dialog" class="w-8 h-8 flex items-center justify-center cr-muted cursor-pointer border" style="background: var(--cr-surface-2); border-color: var(--cr-border);">✕</button>
+        </div>
+        <div id="modal-body" class="text-xs sm:text-sm space-y-3"></div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="modal-cancel" class="cr-tap px-4 py-2 text-xs font-bold border cursor-pointer"
+            style="background: var(--cr-surface-3); border-color: var(--cr-border-strong); color: var(--cr-ink);">Cancel</button>
+          <button type="button" id="modal-confirm" class="cr-tap px-4 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+            style="background: var(--cr-accent); color: var(--cr-accent-ink); border: 1.5px solid var(--cr-border-strong);">Approve</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const state = {
+      themeMode: 'system',
+      largeText: false,
+      aiConnected: false,
+      mobility: new Set(['wheelchair', 'step_free', 'accessible_restroom']),
+      maxRollMeters: 400,
+      allergies: new Set(['peanuts', 'sesame']),
+      strictCrossContam: true,
+      customNeeds: [],
+      budget: 80,
+      companionPass: true,
+      holds: { museum: false, kitchen: false }
+    };
+
+    const MOBILITY_OPTIONS = [
+      { id: 'wheelchair', label: 'Power Wheelchair' },
+      { id: 'crutches', label: 'Crutches / Cane' },
+      { id: 'step_free', label: 'Step-Free Only' },
+      { id: 'accessible_restroom', label: 'Accessible Restroom' }
+    ];
+
+    const ALLERGY_OPTIONS = [
+      { id: 'peanuts', label: 'Peanuts' },
+      { id: 'tree_nuts', label: 'Tree Nuts' },
+      { id: 'sesame', label: 'Sesame' },
+      { id: 'shellfish', label: 'Shellfish' },
+      { id: 'dairy', label: 'Dairy' },
+      { id: 'gluten', label: 'Gluten' }
+    ];
+
+    const DISHES = [
+      { id: 'KIT-DISH-02', name: 'Crispy Chickpea & Herb Bowl', price: 19, ingredients: ['chickpeas', 'herbs', 'lemon'], sharedFryer: ['sesame', 'gluten'], dedicatedPrep: false },
+      { id: 'KIT-DISH-04', name: 'Herb Roasted Salmon & Greens Plate', price: 23, ingredients: ['salmon', 'olive oil', 'rosemary'], sharedFryer: [], dedicatedPrep: true },
+      { id: 'KIT-DISH-05', name: 'Charred Squash & Quinoa Skillet', price: 20, ingredients: ['squash', 'quinoa', 'thyme'], sharedFryer: [], dedicatedPrep: true },
+      { id: 'KIT-DISH-06', name: 'Sesame-Glazed Diner Slaw & Noodles', price: 18, ingredients: ['noodles', 'sesame', 'gluten'], sharedFryer: [], dedicatedPrep: false }
+    ];
+
+    const MUSEUM_BANNERS = {
+      visit: { id: 'MUS-ENT-01', badge: '✓ VERIFIED SAFE', cls: 'v-safe', title: 'East Step-Free Ramp Entrance (Mercer Plaza)', body: 'Zero-step automatic glass doors (108cm clear width) located on East Mercer Plaza, 110m from the M14-A shuttle stop.' },
+      access: { id: 'MUS-ELV-02', badge: '⚠ CAUTION', cls: 'v-caution', title: 'South Gallery Elevator Maintenance — 4:00 PM Saturday', body: 'Scheduled inspection closes the South Gallery Floor 2 lift at 4:00 PM Saturday. ClearRoute schedules visits 1:00–3:45 PM.' },
+      companion: { id: 'MUS-PASS-03', badge: '✓ VERIFIED SAFE', cls: 'v-safe', title: 'Free Companion Admission & Accessible Restrooms', body: 'Caregivers and companions enter free ($18 total for 2 guests). Single-user step-free restrooms (96cm doors) on Floors 1 and 2.' },
+      quiet: { id: 'MUS-SEN-04', badge: '✓ VERIFIED SAFE', cls: 'v-safe', title: 'Sensory Quiet Room 1B & Power-Chair Charging', body: 'Low-light, low-noise rest alcove on Floor 1 with bench seating and two dedicated 120V power-chair charging outlets.' }
+    };
+
+    function evaluateDish(dish) {
+      const reasons = [];
+      let verdict = 'VERIFIED_SAFE';
+      for (const a of state.allergies) {
+        if (dish.ingredients.includes(a)) { verdict = 'BLOCKED'; reasons.push(`Contains ${a} directly in recipe`); }
+      }
+      if (verdict !== 'BLOCKED') {
+        for (const a of state.allergies) {
+          if (dish.sharedFryer.includes(a)) {
+            if (state.strictCrossContam) { verdict = 'BLOCKED'; reasons.push(`Shared Fryer #2 with ${a} (Strict mode active)`); }
+            else { verdict = 'CAUTION'; reasons.push(`Shared Fryer #2 with ${a} (Strict mode off — risk remains)`); }
+          }
+        }
+      }
+      if (verdict !== 'BLOCKED' && state.customNeeds.length > 0) {
+        verdict = 'UNVERIFIED';
+        reasons.push(`Custom need (${state.customNeeds.join(', ')}) not certified — confirm with kitchen`);
+      }
+      if (reasons.length === 0) reasons.push(dish.dedicatedPrep ? 'Dedicated Station A · zero listed allergen contact' : 'No listed allergen match');
+      return { verdict, reasons };
+    }
+
+    function verdictBadgeHTML(verdict) {
+      if (verdict === 'VERIFIED_SAFE') return `<span class="cr-mono text-[11px] font-bold px-2 py-0.5 v-safe">✓ SAFE</span>`;
+      if (verdict === 'CAUTION') return `<span class="cr-mono text-[11px] font-bold px-2 py-0.5 v-caution">⚠ CAUTION</span>`;
+      if (verdict === 'BLOCKED') return `<span class="cr-mono text-[11px] font-bold px-2 py-0.5 v-blocked">✕ BLOCKED</span>`;
+      return `<span class="cr-mono text-[11px] font-bold px-2 py-0.5 v-unverified">? UNVERIFIED</span>`;
+    }
+
+    const shell = document.getElementById('app');
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme() {
+      const resolved = state.themeMode === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : state.themeMode;
+      shell.setAttribute('data-cr-theme', resolved);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.themeMode === state.themeMode;
+        btn.style.background = active ? 'var(--cr-border-strong)' : 'transparent';
+        btn.style.color = active ? 'var(--cr-surface)' : 'var(--cr-muted)';
+        btn.setAttribute('aria-pressed', active);
+      });
+    }
+    mediaQuery.addEventListener('change', applyTheme);
+
+    function render() {
+      document.getElementById('mobility-pills').innerHTML = MOBILITY_OPTIONS.map(opt => {
+        const active = state.mobility.has(opt.id);
+        return `<button type="button" data-mob="${opt.id}" aria-pressed="${active}"
+          class="cr-tap px-2.5 py-1.5 text-xs font-bold border cursor-pointer transition"
+          style="background: ${active ? 'var(--cr-border-strong)' : 'var(--cr-surface-3)'}; border-color: var(--cr-border-strong); color: ${active ? 'var(--cr-surface)' : 'var(--cr-ink)'};">
+          ${active ? '✓ ' : ''}${opt.label}
+        </button>`;
+      }).join('');
+
+      document.getElementById('allergy-pills').innerHTML = ALLERGY_OPTIONS.map(opt => {
+        const active = state.allergies.has(opt.id);
+        return `<button type="button" data-allergy="${opt.id}" aria-pressed="${active}"
+          class="cr-tap px-2.5 py-1.5 text-xs font-bold border cursor-pointer transition"
+          style="background: ${active ? 'var(--v-blocked-bg)' : 'var(--cr-surface-3)'}; border-color: ${active ? 'var(--v-blocked-ink)' : 'var(--cr-border)'}; color: ${active ? 'var(--v-blocked-ink)' : 'var(--cr-ink)'};">
+          ${active ? '✕ ' : ''}${opt.label}
+        </button>`;
+      }).join('');
+
+      document.getElementById('custom-tags').innerHTML = state.customNeeds.length === 0
+        ? `<span class="cr-serif italic text-xs cr-subtle">No custom items added yet.</span>`
+        : state.customNeeds.map((item, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold v-unverified cr-mono">
+            ? ${item}
+            <button type="button" data-remove-custom="${idx}" class="cursor-pointer font-black">×</button>
+          </span>`).join('');
+
+      document.getElementById('roll-readout').textContent = `${state.maxRollMeters}m`;
+      document.getElementById('roll-slider').value = state.maxRollMeters;
+      document.getElementById('budget-readout').textContent = `$${state.budget}`;
+      document.getElementById('budget-slider').value = state.budget;
+      document.getElementById('toggle-strict-fryer').setAttribute('aria-checked', String(state.strictCrossContam));
+      document.getElementById('toggle-companion').setAttribute('aria-checked', String(state.companionPass));
+
+      const dishResults = DISHES.map(d => ({ ...d, eval: evaluateDish(d) }));
+      const needsShuttle = state.maxRollMeters < 680;
+      const needsElevator = state.mobility.has('wheelchair') || state.mobility.has('step_free') || state.mobility.has('crutches');
+      const chickpea = dishResults.find(d => d.id === 'KIT-DISH-02');
+      const recommendedDish = dishResults.find(d => d.eval.verdict === 'VERIFIED_SAFE') || dishResults.find(d => d.eval.verdict === 'UNVERIFIED') || dishResults[1];
+
+      const museumCost = state.companionPass ? 18 : 36;
+      const shuttleCost = needsShuttle ? 6 : 0;
+      const dinnerCost = recommendedDish.price * 2;
+      const totalCost = museumCost + shuttleCost + dinnerCost;
+
+      const traps = [];
+      if (needsElevator) traps.push({ verdict: 'CAUTION', record: 'MUS-ELV-02', text: '<strong>4:00 PM Lift Cutoff:</strong> Mercer Modern Floor 2 lift closes at 4 PM → Museum placed first (1:30–3:30 PM) via East Ramp.' });
+      if (chickpea.eval.verdict === 'BLOCKED') traps.push({ verdict: 'BLOCKED', record: 'KIT-DISH-02', text: `<strong>Shared Fryer Blocked:</strong> Rejected Crispy Chickpea Bowl (${chickpea.eval.reasons[0]}) → selected dedicated Station A ${recommendedDish.name}.` });
+      else if (chickpea.eval.verdict === 'CAUTION') traps.push({ verdict: 'CAUTION', record: 'KIT-DISH-02', text: '<strong>Shared Fryer Notice:</strong> Strict cross-contamination is OFF — Chickpea Bowl flagged CAUTION (Fryer #2 sesame).' });
+      if (needsShuttle) traps.push({ verdict: 'VERIFIED_SAFE', record: 'TRN-M14-A', text: `<strong>Elevator Outage &amp; Roll Distance:</strong> Subway lift EL-409 is out &amp; walk is 680m → added 3:45 PM M14-A Ramp Shuttle at Exit B (110m roll).` });
+      if (state.customNeeds.length) traps.push({ verdict: 'UNVERIFIED', record: 'CUSTOM-GATE', text: `<strong>Refusal to Guess:</strong> Custom item "${state.customNeeds.join(', ')}" not certified by venues → marked <code>UNVERIFIED</code>.` });
+
+      document.getElementById('traps-count').textContent = `${traps.length} noted`;
+      document.getElementById('traps-list').innerHTML = traps.map(t => `
+        <div class="ed-inset p-3 flex items-start justify-between gap-3 text-xs">
+          <div class="leading-relaxed">${t.text}</div>
+          <div class="shrink-0 flex flex-col items-end gap-1">${verdictBadgeHTML(t.verdict)}<span class="cr-mono text-[11px] cr-subtle">${t.record}</span></div>
+        </div>`).join('');
+
+      document.getElementById('budget-summary').textContent = `$${totalCost} / $${state.budget}`;
+      const bs = document.getElementById('budget-status');
+      bs.textContent = totalCost > state.budget ? `Over budget by $${totalCost - state.budget}` : `$${state.budget - totalCost} under budget`;
+      bs.style.color = totalCost > state.budget ? 'var(--v-blocked-ink)' : 'var(--v-safe-ink)';
+
+      document.getElementById('itinerary-steps').innerHTML = `
+        <!-- Stop 1: Museum Pocket Guide Entry -->
+        <div class="ed-inset overflow-hidden">
+          <div class="smith-stripe" style="height: 5px;"></div>
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div class="sm:col-span-3 cr-mono text-xs font-extrabold space-y-1">
+              <div style="color: var(--cr-accent);">1:30 – 3:30 PM</div>
+              <div class="text-[11px] cr-subtle">STOP 01 · ART</div>
+            </div>
+            <div class="sm:col-span-9 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="cr-serif text-lg font-bold">✳ Mercer Modern Museum</h3>
+                ${verdictBadgeHTML(state.customNeeds.length ? 'UNVERIFIED' : 'CAUTION')}
+              </div>
+              <p class="text-xs cr-muted leading-relaxed">Enter via <strong>East Step-Free Ramp</strong> (108cm doors, MUS-ENT-01). Finish Floor 2 prior to 4:00 PM elevator maintenance (MUS-ELV-02). Quiet Room 1B on Floor 1.</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--cr-border);">
+                <span class="cr-mono text-xs font-bold">$${museumCost} ${state.companionPass ? '(Free companion pass)' : '(2 tickets)'}</span>
+                <button type="button" data-action-hold="museum" class="cr-tap px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                  style="background: ${state.holds.museum ? 'var(--v-safe-bg)' : 'var(--cr-border-strong)'}; color: ${state.holds.museum ? 'var(--v-safe-ink)' : 'var(--cr-surface)'}; border: 1px solid ${state.holds.museum ? 'var(--v-safe-border)' : 'var(--cr-border-strong)'};">
+                  ${state.holds.museum ? '✓ Entry Held (#MM-402)' : 'Hold Timed Entry →'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 2: NYC MTA Black Enamel Sign Insert -->
+        ${needsShuttle ? `
+        <div class="p-3.5 text-white space-y-2" style="background: #0A0C0F; border: 2px solid #0B6B64;">
+          <div class="w-full h-[1.5px] bg-white/85"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="mta-circle-sm" style="background: #0057B8; color: #FFFFFF;">M</span>
+              <span class="cr-mono text-xs font-extrabold">3:45 PM · M14-A LOW-FLOOR SHUTTLE</span>
+              <span class="sg-exit-badge">EXIT B · LIFT</span>
+            </div>
+            <span class="cr-mono text-[11px] font-bold px-2 py-0.5 bg-emerald-950 text-emerald-300 border border-emerald-500/50">✓ RAMP LIVE</span>
+          </div>
+          <p class="text-xs text-slate-300">Bypassed broken subway lift EL-409 &amp; 680m walk → drops you <strong>110m</strong> from Linden St. Diner ($6 for 2).</p>
+        </div>` : `
+        <div class="ed-inset p-3.5 flex items-center justify-between gap-2 text-xs" style="border-left: 4px solid #0B6B64;">
+          <div><strong class="cr-mono">3:35 PM · DIRECT STEP-FREE ROLL (680m):</strong> Within your ${state.maxRollMeters}m limit along Mercer Ave curb cuts ($0).</div>
+          ${verdictBadgeHTML('VERIFIED_SAFE')}
+        </div>`}
+
+        <!-- Stop 3: Retro NYC Diner Pocket Guide Entry -->
+        <div class="ed-inset overflow-hidden">
+          <div class="h-1.5" style="background: linear-gradient(90deg, #C8232C 0% 50%, #22543D 50% 100%);"></div>
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div class="sm:col-span-3 cr-mono text-xs font-extrabold space-y-1">
+              <div style="color: var(--cr-accent);">4:15 – 5:45 PM</div>
+              <div class="text-[11px] cr-subtle">STOP 02 · DINER</div>
+            </div>
+            <div class="sm:col-span-9 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="cr-serif text-lg font-bold">Linden St. Diner <span class="cr-mono text-xs font-semibold cr-subtle">EST. 1975</span></h3>
+                ${verdictBadgeHTML(recommendedDish.eval.verdict)}
+              </div>
+              <p class="text-xs cr-muted leading-relaxed">Recommended: <strong>${recommendedDish.name}</strong> (${recommendedDish.id} · ${recommendedDish.eval.reasons[0]}). Accessible green-vinyl corner booth (74cm clearance, KIT-ACC-01).</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--cr-border);">
+                <span class="cr-mono text-xs font-bold">$${dinnerCost} (2 plates)</span>
+                <button type="button" data-action-hold="kitchen" class="cr-tap px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                  style="background: ${state.holds.kitchen ? 'var(--v-safe-bg)' : 'var(--cr-border-strong)'}; color: ${state.holds.kitchen ? 'var(--v-safe-ink)' : 'var(--cr-surface)'}; border: 1px solid ${state.holds.kitchen ? 'var(--v-safe-border)' : 'var(--cr-border-strong)'};">
+                  ${state.holds.kitchen ? '✓ Booth Held (#LD-118)' : 'Reserve Booth →'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dish-matrix').innerHTML = dishResults.map(d => `
+        <div class="ed-inset p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="cr-serif text-sm font-bold leading-snug">${d.name}</div>
+            <span class="cr-mono text-xs font-extrabold shrink-0">$${d.price}</span>
+          </div>
+          <div>${verdictBadgeHTML(d.eval.verdict)}</div>
+          <p class="text-xs cr-muted leading-relaxed">${d.eval.reasons[0]}</p>
+          <div class="cr-mono text-[11px] cr-subtle">${d.id}</div>
+        </div>`).join('');
+
+      const receiptRecords = [
+        { id: 'MUS-ENT-01', origin: 'mercer-museum.pages.dev', verdict: 'VERIFIED_SAFE', note: 'East Ramp 108cm doors' },
+        { id: 'MUS-ELV-02', origin: 'mercer-museum.pages.dev', verdict: 'CAUTION', note: 'Floor 2 lift closes 4 PM' },
+        { id: 'KIT-DISH-02', origin: 'linden-diner.pages.dev', verdict: chickpea.eval.verdict, note: 'Chickpea Bowl Fryer #2' },
+        { id: recommendedDish.id, origin: 'linden-diner.pages.dev', verdict: recommendedDish.eval.verdict, note: recommendedDish.name },
+        { id: 'TRN-M14-A', origin: 'mercer-transit.pages.dev', verdict: 'VERIFIED_SAFE', note: needsShuttle ? 'Exit B · 3:45 PM Shuttle' : '680m Step-free curb cuts' }
+      ];
+      if (state.customNeeds.length) receiptRecords.unshift({ id: 'CUSTOM-GATE', origin: 'browser-local', verdict: 'UNVERIFIED', note: `Custom: ${state.customNeeds.join(', ')}` });
+
+      const counts = { VERIFIED_SAFE: 0, CAUTION: 0, BLOCKED: 0, UNVERIFIED: 0 };
+      receiptRecords.forEach(r => counts[r.verdict]++);
+
+      document.getElementById('receipt-summary').innerHTML = `
+        <div class="p-1.5 v-safe font-bold flex justify-between"><span>✓ SAFE</span><span>${counts.VERIFIED_SAFE}</span></div>
+        <div class="p-1.5 v-caution font-bold flex justify-between"><span>⚠ CAUT</span><span>${counts.CAUTION}</span></div>
+        <div class="p-1.5 v-blocked font-bold flex justify-between"><span>✕ BLCK</span><span>${counts.BLOCKED}</span></div>
+        <div class="p-1.5 v-unverified font-bold flex justify-between"><span>? UNVR</span><span>${counts.UNVERIFIED}</span></div>`;
+
+      document.getElementById('receipt-records').innerHTML = receiptRecords.map(r => `
+        <div class="pb-2 space-y-0.5" style="border-bottom: 1px dotted var(--cr-border);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="cr-mono text-xs font-extrabold">${r.id}</span>
+            ${verdictBadgeHTML(r.verdict)}
+          </div>
+          <div class="text-xs cr-muted">${r.note}</div>
+          <div class="cr-mono text-[10px] cr-subtle truncate">${r.origin}</div>
+        </div>`).join('');
+
+      document.getElementById('ai-dot').style.background = state.aiConnected ? '#16A34A' : '#D97706';
+      document.getElementById('ai-label').textContent = state.aiConnected
+        ? 'Connected: OpenRouter ($0 Free)'
+        : 'Instant Mode · Connect OpenRouter';
+    }
+
+    let currentModalConfirm = null;
+    function openModal({ eyebrow, title, bodyHTML, confirmLabel, onConfirm }) {
+      document.getElementById('modal-eyebrow').textContent = eyebrow;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHTML;
+      document.getElementById('modal-confirm').textContent = confirmLabel;
+      currentModalConfirm = onConfirm;
+      const b = document.getElementById('modal-backdrop');
+      b.classList.remove('hidden'); b.classList.add('flex');
+    }
+    function closeModal() {
+      const b = document.getElementById('modal-backdrop');
+      b.classList.add('hidden'); b.classList.remove('flex');
+      currentModalConfirm = null;
+    }
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-confirm').addEventListener('click', () => { if (currentModalConfirm) currentModalConfirm(); closeModal(); });
+
+    function switchSiteTab(tabId) {
+      document.querySelectorAll('.site-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.site-tab').forEach(btn => {
+        const active = btn.dataset.siteTab === tabId;
+        btn.setAttribute('aria-selected', active);
+        btn.style.background = active ? 'var(--cr-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--cr-ink)' : 'var(--cr-muted)';
+        btn.style.border = active ? '1.5px solid var(--cr-border-strong)' : '1.5px solid transparent';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerConsentDemo() {
+      openModal({
+        eyebrow: 'Open Agentic Web · Cross-Origin Consent Card',
+        title: 'Allow ClearRoute to Contact 3 Independent Sites?',
+        confirmLabel: 'Approve Peer Calls',
+        bodyHTML: `
+          <p class="cr-muted">ClearRoute will fetch public agent blueprints from 3 separate origins and run them locally in your browser:</p>
+          <ul class="space-y-1.5 text-xs cr-mono">
+            <li class="p-2 ed-inset">1. https://mercer-museum.pages.dev/ (Read access &amp; lift hours)</li>
+            <li class="p-2 ed-inset">2. https://linden-diner.pages.dev/ (Read allergen &amp; fryer protocol)</li>
+            <li class="p-2 ed-inset">3. https://mercer-transit.pages.dev/ (Read Exit B shuttle &amp; outages)</li>
+          </ul>
+          <p class="text-xs font-bold" style="color: var(--v-safe-ink);">🔒 Raw medical/disability profile stays 100% local in your browser.</p>`,
+        onConfirm: () => { state.aiConnected = true; render(); }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const siteTab = e.target.closest('[data-site-tab]');
+      if (siteTab) { switchSiteTab(siteTab.dataset.siteTab); return; }
+
+      const themeBtn = e.target.closest('[data-theme-mode]');
+      if (themeBtn) { state.themeMode = themeBtn.dataset.themeMode; applyTheme(); return; }
+
+      const bannerBtn = e.target.closest('[data-banner]');
+      if (bannerBtn) {
+        const info = MUSEUM_BANNERS[bannerBtn.dataset.banner];
+        document.getElementById('mus-detail-id').textContent = info.id;
+        const badge = document.getElementById('mus-detail-badge');
+        badge.textContent = info.badge; badge.className = `text-xs font-bold px-2 py-0.5 rounded-full ${info.cls}`;
+        document.getElementById('mus-detail-title').textContent = info.title;
+        document.getElementById('mus-detail-body').textContent = info.body;
+        return;
+      }
+
+      const mobBtn = e.target.closest('[data-mob]');
+      if (mobBtn) { const id = mobBtn.dataset.mob; state.mobility.has(id) ? state.mobility.delete(id) : state.mobility.add(id); render(); return; }
+
+      const allBtn = e.target.closest('[data-allergy]');
+      if (allBtn) { const id = allBtn.dataset.allergy; state.allergies.has(id) ? state.allergies.delete(id) : state.allergies.add(id); render(); return; }
+
+      const rmCustom = e.target.closest('[data-remove-custom]');
+      if (rmCustom) { state.customNeeds.splice(Number(rmCustom.dataset.removeCustom), 1); render(); return; }
+
+      const demo = e.target.closest('[data-demo]');
+      if (demo) {
+        const d = demo.dataset.demo;
+        if (d === 'saturday') { state.mobility = new Set(['wheelchair', 'step_free', 'accessible_restroom']); state.allergies = new Set(['peanuts', 'sesame']); state.strictCrossContam = true; state.maxRollMeters = 400; state.customNeeds = []; state.budget = 80; render(); triggerConsentDemo(); }
+        else if (d === 'mustard') { if (!state.customNeeds.includes('Mustard')) state.customNeeds.push('Mustard'); render(); }
+        else if (d === 'relaxed-fryer') { state.strictCrossContam = !state.strictCrossContam; render(); }
+        return;
+      }
+
+      const holdBtn = e.target.closest('[data-action-hold]');
+      if (holdBtn) {
+        if (holdBtn.dataset.actionHold === 'museum') {
+          openModal({
+            eyebrow: 'Confirm Write Action · mercer-museum.pages.dev',
+            title: 'Confirm Timed Entry Hold?',
+            confirmLabel: `Confirm Hold ($${state.companionPass ? 18 : 36})`,
+            bodyHTML: `<p class="cr-muted">Calls <code>hold_timed_entry</code> for Saturday 1:30–3:30 PM via East Step-Free Ramp (MUS-ENT-01). Demo hold only — no payment collected.</p>`,
+            onConfirm: () => { state.holds.museum = true; render(); }
+          });
+        } else {
+          openModal({
+            eyebrow: 'Confirm Write Action · linden-diner.pages.dev',
+            title: 'Confirm Accessible Corner Booth?',
+            confirmLabel: 'Confirm Reservation',
+            bodyHTML: `<p class="cr-muted">Calls <code>reserve_accessible_booth</code> for Saturday 4:15 PM (green-vinyl wide booth, 74cm clearance) with Dedicated Station A allergen flag.</p>`,
+            onConfirm: () => { state.holds.kitchen = true; render(); }
+          });
+        }
+      }
+    });
+
+    document.getElementById('planner-form').addEventListener('submit', (e) => { e.preventDefault(); triggerConsentDemo(); });
+    document.getElementById('other-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('other-input');
+      const v = inp.value.trim();
+      if (v && !state.customNeeds.includes(v)) { state.customNeeds.push(v); inp.value = ''; render(); }
+    });
+    document.getElementById('roll-slider').addEventListener('input', (e) => { state.maxRollMeters = Number(e.target.value); render(); });
+    document.getElementById('budget-slider').addEventListener('input', (e) => { state.budget = Number(e.target.value); render(); });
+    document.getElementById('toggle-strict-fryer').addEventListener('click', () => { state.strictCrossContam = !state.strictCrossContam; render(); });
+    document.getElementById('toggle-companion').addEventListener('click', () => { state.companionPass = !state.companionPass; render(); });
+    document.getElementById('btn-text-size').addEventListener('click', (e) => {
+      state.largeText = !state.largeText;
+      shell.classList.toggle('cr-large-text', state.largeText);
+      e.currentTarget.setAttribute('aria-pressed', String(state.largeText));
+      e.currentTarget.style.background = state.largeText ? 'var(--cr-border-strong)' : 'var(--cr-surface)';
+      e.currentTarget.style.color = state.largeText ? 'var(--cr-surface)' : 'var(--cr-ink)';
+    });
+    document.getElementById('btn-ai-connect').addEventListener('click', () => { state.aiConnected = !state.aiConnected; render(); });
+
+    applyTheme();
+    switchSiteTab('hub');
+    render();
+  </script>
+</body>
+</html>

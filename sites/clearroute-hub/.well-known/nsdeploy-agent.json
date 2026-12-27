@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "clearroute_hub",
+  "front_man": "outing_coordinator",
+  "available": false,
+  "reason": "Static Open Agentic Web bundle."
+}

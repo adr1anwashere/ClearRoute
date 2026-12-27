@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercer Modern Museum — Open Agentic Web Peer</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="smith-stripe"></div>
+  <main class="container">
+    <header class="card">
+      <div class="record-id">OPEN AGENTIC WEB PEER · MERCER HEIGHTS, NY</div>
+      <h1>✳ Mercer Modern Museum</h1>
+      <p class="muted">412 Mercer Avenue · Open Daily 10:00–18:00 · Standard Admission $18 · Free Companion Pass</p>
+    </header>
+
+    <section class="card" aria-labelledby="records-heading">
+      <h2 id="records-heading">Verified Accessibility Records</h2>
+      <div class="records-grid">
+        <article class="record-card">
+          <div class="record-id">MUS-ENT-01 · VERIFIED SAFE</div>
+          <h3>East Step-Free Ramp</h3>
+          <p class="muted">Zero-step automatic doors (108cm) on East Mercer Plaza. Main front facade has 6 stone stairs.</p>
+        </article>
+        <article class="record-card">
+          <div class="record-id">MUS-ELV-02 · CAUTION</div>
+          <h3>Floor 2 Elevator Cutoff</h3>
+          <p class="muted">South Gallery lift closes at 16:00 Saturday for scheduled maintenance. Visit 13:30–15:45.</p>
+        </article>
+        <article class="record-card">
+          <div class="record-id">MUS-PASS-03 · VERIFIED SAFE</div>
+          <h3>Companion &amp; Restrooms</h3>
+          <p class="muted">Free companion admission ($18 for 2 guests). Single-user accessible restrooms (96cm doors) on Floors 1 &amp; 2.</p>
+        </article>
+        <article class="record-card">
+          <div class="record-id">MUS-SEN-04 · VERIFIED SAFE</div>
+          <h3>Quiet Room 1B</h3>
+          <p class="muted">Low-light rest room on Floor 1 with two 120V power-chair charging outlets.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="holds-heading">
+      <h2 id="holds-heading">Simulated Timed-Entry Hold</h2>
+      <form id="hold-form" class="hold-form">
+        <label>Guest name <input name="guestName" type="text" required placeholder="Alex Rivera" /></label>
+        <label>Saturday slot
+          <select name="timeSlot">
+            <option value="10:30">10:30</option>
+            <option value="13:30" selected>13:30 (Recommended)</option>
+            <option value="15:00">15:00</option>
+            <option value="16:30">16:30 (Floor 2 lift closed)</option>
+          </select>
+        </label>
+        <label style="flex-direction: row; align-items: center; gap: 6px;">
+          <input name="companionPass" type="checkbox" checked /> Free companion pass
+        </label>
+        <button type="submit">Hold Timed Entry</button>
+      </form>
+      <p id="hold-feedback" class="muted" role="status"></p>
+      <div id="holds-list"></div>
+    </section>
+
+    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Mercer Modern Museum</h2>
+      <p>Ask about verified step-free access, Saturday elevator hours, companion tickets, or place a simulated timed-entry hold.</p>
+      <p class="muted">Runs in your browser on your chosen LLM provider. You confirm any hold before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

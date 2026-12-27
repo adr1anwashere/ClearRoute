@@ -1,0 +1,78 @@
+{
+  "brand": "Mercer Modern Museum Assistant",
+  "networks": [
+    {
+      "name": "mercer_museum",
+      "front_man": "mercer_museum_assistant",
+      "hocon": "./mercer_museum.network.json",
+      "description": "Checks verified step-free access, Saturday elevator maintenance hours, free companion passes, quiet room access, and demo timed-entry holds at Mercer Modern Museum.",
+      "tags": [
+        "agentified-website",
+        "accessibility",
+        "museum"
+      ],
+      "sample_queries": [
+        "Is the museum wheelchair accessible on Saturday afternoon at 16:30?",
+        "Which entrance is step-free, and do you offer a free companion ticket?",
+        "Hold a 13:30 Saturday timed entry for Alex with a companion pass.",
+        "Can you verify scent-free gallery air filtration or book a restaurant?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Publishes read-only accessibility records over its action bridge; contacts no external origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mercer_museum",
+    "front_man": "mercer_museum_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#b82828"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mercer_museum",
+        "front_man": "mercer_museum_assistant",
+        "aliases": [
+          "mercer_museum",
+          "mercer_museum_assistant"
+        ],
+        "url": "mercer_museum"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_museum_access",
+      "hold_timed_entry"
+    ]
+  }
+}

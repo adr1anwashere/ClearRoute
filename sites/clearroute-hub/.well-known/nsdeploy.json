@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clearroute_hub",
+      "front_man": "outing_coordinator",
+      "aliases": [
+        "clearroute_hub",
+        "outing_coordinator"
+      ],
+      "url": "clearroute_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

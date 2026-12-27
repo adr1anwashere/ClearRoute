@@ -1,0 +1,108 @@
+/* ClearRoute Hub — Phase 1 Steel Thread Styles (Archival Press editorial preview + runtime CSS) */
+:root {
+  color-scheme: light dark;
+  --bg: #f4efe4;
+  --surface: #fcf9f2;
+  --border: #cfc5b0;
+  --border-strong: #1b1917;
+  --ink: #181614;
+  --muted: #4e4940;
+  --accent: #9e3018;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100e;
+    --surface: #1b1815;
+    --border: #3a332a;
+    --border-strong: #d6cbb8;
+    --ink: #f3ede2;
+    --muted: #bfb6a6;
+    --accent: #e26d53;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+.masthead {
+  border-top: 3px solid var(--border-strong);
+  border-bottom: 3px solid var(--border-strong);
+  padding: 18px 0;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.masthead h1 {
+  font-family: "Didot", "Iowan Old Style", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  margin: 4px 0;
+  font-size: 2.4rem;
+}
+.folio {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 3px 3px 0 rgba(24, 22, 20, 0.08);
+}
+h2 { font-family: "Iowan Old Style", Georgia, serif; margin-top: 0; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.inline-form input { padding: 8px 10px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink); min-width: 220px; }
+.inline-form button { padding: 8px 14px; border: 1.5px solid var(--border-strong); background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+.inline-form button.secondary { background: transparent; color: var(--ink); }
+.plan-card { border: 1px dashed var(--border); padding: 12px; margin-top: 10px; }
+
+/* Official Cognizant assistant styles */
+.assistant { margin-top: 24px; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #fcf9f2;
+  --ns-fg: #181614;
+  --ns-primary: #9e3018;
+  --ns-accent: #9e3018;
+  --ns-border: #cfc5b0;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4efe4;
+  --ns-muted: #4e4940;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}

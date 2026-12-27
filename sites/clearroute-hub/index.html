@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearRoute · Mercer Heights — Steel Thread Hub</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="masthead">
+      <div class="mono">MERCER HEIGHTS EDITION · OPEN AGENTIC WEB · PHASE 1 STEEL THREAD</div>
+      <h1>CLEARROUTE</h1>
+      <p class="muted">Accessible &amp; Allergy-Safe Outing Coordinator · Browser-Local Privacy</p>
+    </header>
+
+    <section class="folio" aria-labelledby="profile-heading">
+      <div class="mono">SECTION I · LOCAL-ONLY POCKET PROFILE (0B SENT RAW)</div>
+      <h2 id="profile-heading">Your Private Profile</h2>
+      <div id="profile-readout"></div>
+      <form id="custom-need-form" class="inline-form">
+        <input id="custom-need-input" type="text" placeholder="Add custom 'Other' need (e.g. Mustard, Latex)..." />
+        <button type="submit">Add Custom Need</button>
+        <button type="button" id="clear-custom-btn" class="secondary">Clear Custom</button>
+      </form>
+    </section>
+
+    <section id="assistant" class="folio assistant" aria-labelledby="assistant-heading">
+      <div class="mono">SECTION II · MULTI-AGENT OUTING DESK (2-AGENT STEEL THREAD)</div>
+      <h2 id="assistant-heading">Ask ClearRoute</h2>
+      <p>ClearRoute coordinates with independent Mercer Heights sites (starting with Mercer Modern Museum) after your explicit consent.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="folio" aria-labelledby="saved-heading">
+      <div class="mono">SECTION III · SAVED LOCAL ITINERARIES</div>
+      <h2 id="saved-heading">Saved Plans (Browser-Local)</h2>
+      <div id="saved-plans"></div>
+    </section>
+  </main>
+</body>
+</html>

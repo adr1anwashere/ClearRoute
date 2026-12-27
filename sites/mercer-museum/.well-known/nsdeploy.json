@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mercer_museum",
+      "front_man": "mercer_museum_assistant",
+      "aliases": [
+        "mercer_museum",
+        "mercer_museum_assistant"
+      ],
+      "url": "mercer_museum"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
