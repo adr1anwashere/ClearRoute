@@ -1,0 +1,205 @@
+/* Linden St. Diner (Est. 1975) — 1970s Retro NYC American Diner Styles (ui.md §4.3) */
+@import url("./theme.css");
+
+#agent-app {
+  --ns-primary: #c8232c;
+  --ns-accent: #c8232c;
+}
+
+.diner-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+  display: grid;
+  gap: 24px;
+}
+
+.diner-chrome-frame {
+  border: 3px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--diner-cream), var(--diner-cream)) padding-box,
+    linear-gradient(135deg, var(--diner-chrome-1), var(--diner-chrome-2), var(--diner-chrome-1)) border-box;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.diner-marquee {
+  background: linear-gradient(135deg, #4b1d14 0%, #7a2e1e 55%, #3c1610 100%);
+  padding: 26px 28px;
+  color: #fff6ea;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.diner-neon-box {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 2px solid rgba(248, 113, 113, 0.72);
+  background: rgba(0, 0, 0, 0.45);
+  margin: 8px 0;
+}
+
+.diner-neon {
+  margin: 0;
+  color: #fff4ec;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(255, 86, 64, 0.9), 0 0 18px rgba(220, 38, 38, 0.75);
+}
+
+.diner-counter-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #d4d7dd 0px, #d4d7dd 18px, #9ca3af 18px, #9ca3af 20px, #f3f4f6 20px, #f3f4f6 36px);
+}
+
+.diner-grid {
+  padding: 26px;
+  background: var(--diner-cream);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .diner-grid { grid-template-columns: 1fr; }
+}
+
+.diner-letterboard {
+  background: repeating-linear-gradient(to bottom, #16181c 0px, #16181c 5px, #0f1114 5px, #0f1114 7px);
+  border: 4px solid #c0c5ce;
+  border-radius: 8px;
+  padding: 20px;
+  color: #f4f4f0;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.diner-letterboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.diner-letterboard li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.booth-card {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--diner-green-soft);
+  border: 2px solid var(--diner-green);
+}
+
+.diner-card {
+  background: var(--cr-surface);
+  border: 1.5px solid var(--cr-border-strong);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--cr-shadow);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 16px;
+}
+
+.pill-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cr-border-strong);
+  background: var(--cr-surface-3);
+  color: var(--cr-ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: var(--v-blocked-bg);
+  border-color: var(--v-blocked-ink);
+  color: var(--v-blocked-ink);
+}
+
+.dish-card {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: 10px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+}
+
+.dish-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dish-head h3 { margin: 0 0 2px; font-size: 1rem; }
+
+.reserve-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.reserve-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.reserve-form input[type="text"],
+.reserve-form input[type="number"],
+.reserve-form select {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--cr-border-strong);
+  border-radius: 6px;
+  background: var(--cr-surface-3);
+  color: var(--cr-ink);
+}
+
+.diner-btn {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1.5px solid var(--cr-border-strong);
+  border-radius: 6px;
+  background: #22543d;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.res-item {
+  padding: 12px 14px;
+  border: 1px solid var(--cr-border);
+  border-left: 4px solid #22543d;
+  border-radius: 6px;
+  background: var(--cr-surface-3);
+  margin-top: 10px;
+}

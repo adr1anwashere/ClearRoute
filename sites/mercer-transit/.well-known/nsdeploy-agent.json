@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "mercer_transit",
+  "front_man": "mercer_transit_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Web bundle."
+}

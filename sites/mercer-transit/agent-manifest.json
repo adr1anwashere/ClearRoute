@@ -1,0 +1,77 @@
+{
+  "brand": "Mercer Metro Access Assistant",
+  "networks": [
+    {
+      "name": "mercer_transit",
+      "front_man": "mercer_transit_assistant",
+      "hocon": "./mercer_transit.network.json",
+      "description": "Checks live subway elevator outages (Exit A EL-409), M14-A Low-Floor Ramp Shuttle departures (Exit B), step-free rolling distances, and simulated ramp boarding notices in Mercer Heights.",
+      "tags": [
+        "agentified-website",
+        "transit",
+        "accessibility"
+      ],
+      "sample_queries": [
+        "How do I get from Mercer Modern Museum to Linden St. Diner with a 400m rolling limit?",
+        "Is the Mercer St Subway northbound elevator working today?",
+        "Request M14-A ramp boarding assistance at 15:45 for Alex (power wheelchair, 2 riders)."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Publishes read-only accessible transit and elevator status over its action bridge; contacts no external origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mercer_transit",
+    "front_man": "mercer_transit_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#0b6b64"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mercer_transit",
+        "front_man": "mercer_transit_assistant",
+        "aliases": [
+          "mercer_transit",
+          "mercer_transit_assistant"
+        ],
+        "url": "mercer_transit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_step_free_hop",
+      "request_ramp_assistance"
+    ]
+  }
+}

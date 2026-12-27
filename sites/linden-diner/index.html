@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linden St. Diner (Est. 1975) — Open Agentic Web Peer</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="cr-topbar" aria-label="Mercer Heights Ecosystem & Accessibility Controls">
+    <div class="cr-topbar-inner">
+      <div class="cr-topbar-links">
+        <a href="https://clearroute-hub.pages.dev/">← ClearRoute Hub</a>
+        <a href="https://clearroute-mercer-museum.pages.dev/">✳ Museum</a>
+        <a href="./" aria-current="page">Linden St. Diner</a>
+        <a href="https://clearroute-mercer-transit.pages.dev/">NYC Transit</a>
+      </div>
+      <div class="cr-a11y-controls">
+        <button type="button" id="btn-text-size" class="cr-btn-a11y" aria-pressed="false" title="Toggle Larger Text">A+</button>
+        <div class="cr-theme-group" role="group" aria-label="Color theme">
+          <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-mode="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="diner-wrap">
+    <section class="diner-chrome-frame" aria-label="Linden St. Diner Allergen and Kitchen Protocol">
+      <header class="diner-marquee">
+        <div>
+          <div class="cr-mono" style="font-size: 0.76rem; color: #fde68a; letter-spacing: 0.1em;">
+            CLEARROUTE-LINDEN-DINER.PAGES.DEV · EST. 1975 · INDEPENDENT AGENTIC SITE
+          </div>
+          <div class="diner-neon-box">
+            <h1 class="diner-neon">LINDEN ST. DINER</h1>
+          </div>
+          <p style="margin: 4px 0 0; font-size: 0.9rem; color: #fef3c7;">
+            188 Linden &amp; Bleecker, Mercer Heights, NY · Classic Corner Diner with Full Allergen &amp; Fryer Transparency
+          </p>
+        </div>
+        <span class="v-badge v-safe" style="background: rgba(6,78,59,0.9); color: #a7f3d0; border-color: #34d399;">✓ OPEN AGENTIC WEB READY</span>
+      </header>
+
+      <div class="diner-counter-stripe"></div>
+
+      <div class="diner-grid">
+        <div>
+          <div class="diner-letterboard cr-mono">
+            <div style="text-align: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+              <div style="font-size: 0.92rem; font-weight: 900; letter-spacing: 0.2em;">ALLERGEN-SAFE BOARD</div>
+              <div style="font-size: 0.72rem; color: #fcd34d; margin-top: 4px;">DEDICATED STATION A · ZERO SHARED FRYER</div>
+            </div>
+            <ul>
+              <li><span>HERB ROASTED SALMON</span><strong style="color: #86efac;">$23</strong></li>
+              <li><span>CHARRED SQUASH SKILLET</span><strong style="color: #86efac;">$20</strong></li>
+              <li style="opacity: 0.6; text-decoration: line-through;"><span>CRISPY CHICKPEA BOWL</span><span style="color: #fca5a5;">FRYER #2</span></li>
+            </ul>
+            <div style="text-align: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.72rem; color: #fde68a;">
+              CUSTOM ALLERGIES? WE NEVER GUESS — MARKED UNVERIFIED
+            </div>
+          </div>
+
+          <article class="booth-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong class="cr-mono" style="font-size: 0.78rem; color: var(--diner-green);">KIT-ACC-01 · GREEN-VINYL TABLES</strong>
+              <span class="v-badge v-safe">✓ VERIFIED SAFE</span>
+            </div>
+            <h2 class="cr-serif" style="margin: 8px 0 4px; font-size: 1.1rem;">Step-Free Corner Entry &amp; Wheelchair Seating</h2>
+            <p class="cr-muted" style="margin: 0; font-size: 0.86rem;">
+              Zero-step corner entry (102cm), 4 accessible green-vinyl corner tables with removable chairs (74cm knee clearance), and ground-floor single-user accessible restroom (94cm door).
+            </p>
+          </article>
+
+          <p class="cr-mono cr-muted" style="font-size: 0.76rem; margin-top: 14px;">
+            Bridge Read: <strong>check_allergen_matrix</strong> · Manifest: <a href="./agent-manifest.json" style="color: var(--cr-accent);">agent-manifest.json</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="cr-serif" style="margin: 0 0 4px; font-size: 1.45rem;">Live Kitchen &amp; Fryer Transparency Menu</h2>
+          <p class="cr-muted" style="margin: 0; font-size: 0.88rem;">
+            Zero-key deterministic test: toggle allergies or type a custom "Other" allergy below.
+          </p>
+
+          <div class="filter-bar">
+            <button type="button" class="pill-btn" data-allergy-toggle="peanuts" aria-pressed="true">✕ Peanuts</button>
+            <button type="button" class="pill-btn" data-allergy-toggle="sesame" aria-pressed="true">✕ Sesame</button>
+            <button type="button" class="pill-btn" data-allergy-toggle="tree_nuts" aria-pressed="false">Tree Nuts</button>
+            <button type="button" class="pill-btn" data-allergy-toggle="shellfish" aria-pressed="false">Shellfish</button>
+            <button type="button" class="pill-btn" data-allergy-toggle="dairy" aria-pressed="false">Dairy</button>
+            <button type="button" class="pill-btn" data-allergy-toggle="gluten" aria-pressed="false">Gluten</button>
+          </div>
+
+          <div class="filter-bar" style="margin-top: 0;">
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700;">
+              <input id="strict-fryer-cb" type="checkbox" checked />
+              Strict: Block Shared Fryers &amp; Griddles
+            </label>
+            <input id="diner-custom-allergy" type="text" placeholder="Test custom allergy (e.g. Mustard)..."
+              style="min-height: 36px; padding: 6px 10px; border: 1.5px solid var(--cr-border-strong); border-radius: 6px; background: var(--cr-surface); color: var(--cr-ink); font-size: 0.82rem;" />
+          </div>
+
+          <div id="diner-menu-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diner-card" aria-labelledby="reserve-heading">
+      <h2 id="reserve-heading" class="cr-serif" style="margin-top: 0;">Simulated Accessible Booth Reservation</h2>
+      <p class="cr-muted" style="margin-top: 4px;">Demo holds live in browser memory only — no real booking or payment.</p>
+      <form id="reserve-form" class="reserve-form">
+        <label>Guest name <input name="guestName" type="text" required placeholder="Sam Lee" /></label>
+        <label>Saturday time
+          <select name="timeSlot">
+            <option value="12:00">12:00</option>
+            <option value="16:15" selected>16:15 (After Museum + M14-A Shuttle)</option>
+            <option value="17:30">17:30</option>
+            <option value="19:00">19:00</option>
+          </select>
+        </label>
+        <label>Party <input name="partySize" type="number" min="1" max="6" value="2" style="width: 72px;" /></label>
+        <label style="flex-direction: row; align-items: center; gap: 6px; min-height: 42px;">
+          <input name="accessibleBooth" type="checkbox" checked /> Wheelchair corner table
+        </label>
+        <label style="flex-direction: row; align-items: center; gap: 6px; min-height: 42px;">
+          <input name="dedicatedPrepFlag" type="checkbox" checked /> Flag Dedicated Station A
+        </label>
+        <button type="submit" class="diner-btn">Reserve Booth</button>
+      </form>
+      <p id="reserve-feedback" class="cr-muted" role="status" style="margin-top: 10px;"></p>
+      <div id="reservations-list"></div>
+    </section>
+
+    <section id="assistant" class="diner-card assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" class="cr-serif" style="margin-top: 0;">Ask Linden St. Diner</h2>
+      <p class="cr-muted">Runs in your browser on your chosen LLM provider (OpenRouter free / Otari / BYOK). You confirm any booth reservation first.</p>
+      <p id="assistant-status" role="status" class="cr-mono" style="font-size: 0.82rem;">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,326 @@
+/* ClearRoute · Mercer Heights — Shared Accessible Design System (shared/theme.css)
+ * Supports Light ("Archival Press"), Dark ("Late-Night Reading Room"), and System modes,
+ * A+ Larger Text scaling, WCAG AA/AAA 4-verdict colorblind-safe badges, and
+ * Dark-Mode-safe Cognizant #agent-app runtime overrides.
+ */
+
+:root,
+html[data-cr-theme="light"] {
+  color-scheme: light;
+  --cr-bg: #f4efe4;
+  --cr-surface: #fcf9f2;
+  --cr-surface-2: #eae2d1;
+  --cr-surface-3: #f7f3e9;
+  --cr-border: #cfc5b0;
+  --cr-border-strong: #1b1917;
+  --cr-ink: #181614;
+  --cr-muted: #4e4940;
+  --cr-subtle: #6b6356;
+  --cr-accent: #9e3018;
+  --cr-accent-soft: #f9e8e3;
+  --cr-accent-ink: #fffbf7;
+  --cr-receipt-bg: #fffdf8;
+  --cr-receipt-edge: #f4efe4;
+  --cr-shadow: 3px 3px 0px rgba(24, 22, 20, 0.08);
+
+  /* Peer palettes (Light) */
+  --mus-stone: #e9e5dc;
+  --mus-stone-line: #d3cec2;
+  --diner-cream: #fbf4e4;
+  --diner-formica: #f3e5c8;
+  --diner-red: #c8232c;
+  --diner-green: #22543d;
+  --diner-green-soft: #e6f2ec;
+  --diner-chrome-1: #e5e7eb;
+  --diner-chrome-2: #9ca3af;
+
+  /* 4-verdict semantic tokens (Light — WCAG AAA) */
+  --v-safe-bg: #e5f3ea;
+  --v-safe-border: #8ec9a6;
+  --v-safe-ink: #11532f;
+  --v-caution-bg: #fdf2dc;
+  --v-caution-border: #e8c074;
+  --v-caution-ink: #804404;
+  --v-blocked-bg: #fce7e6;
+  --v-blocked-border: #e9a6a4;
+  --v-blocked-ink: #931b1b;
+  --v-unverified-bg: #eaebf9;
+  --v-unverified-border: #b5bceb;
+  --v-unverified-ink: #312b8f;
+
+  /* Runtime chat colors (Light) */
+  --ns-bg-val: #fcf9f2;
+  --ns-fg-val: #181614;
+  --ns-panelbg-val: #ffffff;
+  --ns-msgbg-val: #f0eadc;
+  --ns-border-val: #cfc5b0;
+  --ns-muted-val: #4e4940;
+  --ns-consent-bg: #fffbeb;
+}
+
+html[data-cr-theme="dark"] {
+  color-scheme: dark;
+  --cr-bg: #12100e;
+  --cr-surface: #1b1815;
+  --cr-surface-2: #26211c;
+  --cr-surface-3: #161310;
+  --cr-border: #3a332a;
+  --cr-border-strong: #d6cbb8;
+  --cr-ink: #f3ede2;
+  --cr-muted: #bfb6a6;
+  --cr-subtle: #9a9080;
+  --cr-accent: #e26d53;
+  --cr-accent-soft: rgba(226, 109, 83, 0.16);
+  --cr-accent-ink: #170b08;
+  --cr-receipt-bg: #201c18;
+  --cr-receipt-edge: #12100e;
+  --cr-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+
+  /* Peer palettes (Dark) */
+  --mus-stone: #171c24;
+  --mus-stone-line: #27303e;
+  --diner-cream: #1c1714;
+  --diner-formica: #29201a;
+  --diner-red: #e53e3e;
+  --diner-green: #2f855a;
+  --diner-green-soft: rgba(47, 133, 90, 0.18);
+  --diner-chrome-1: #6b7280;
+  --diner-chrome-2: #374151;
+
+  /* 4-verdict semantic tokens (Dark — WCAG AA/AAA) */
+  --v-safe-bg: rgba(34, 197, 94, 0.15);
+  --v-safe-border: rgba(74, 222, 128, 0.38);
+  --v-safe-ink: #86efac;
+  --v-caution-bg: rgba(245, 158, 11, 0.17);
+  --v-caution-border: rgba(251, 191, 36, 0.42);
+  --v-caution-ink: #fde047;
+  --v-blocked-bg: rgba(239, 68, 68, 0.17);
+  --v-blocked-border: rgba(248, 113, 113, 0.44);
+  --v-blocked-ink: #fca5a5;
+  --v-unverified-bg: rgba(129, 140, 248, 0.18);
+  --v-unverified-border: rgba(165, 180, 252, 0.44);
+  --v-unverified-ink: #c7d2fe;
+
+  /* Runtime chat colors (Dark — fixes dark-on-dark header bug!) */
+  --ns-bg-val: #161310;
+  --ns-fg-val: #f3ede2;
+  --ns-panelbg-val: #1f1b17;
+  --ns-msgbg-val: #26211c;
+  --ns-border-val: #3d352c;
+  --ns-muted-val: #c7beb0;
+  --ns-consent-bg: #2b2310;
+}
+
+html.cr-large-text { font-size: 112%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cr-bg);
+  color: var(--cr-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cr-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+.cr-display { font-family: "Didot", "Bodoni MT", "Iowan Old Style", Georgia, "Times New Roman", serif; }
+.cr-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.cr-muted { color: var(--cr-muted); }
+.cr-subtle { color: var(--cr-subtle); }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--cr-accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--cr-border-strong);
+  color: var(--cr-surface);
+  padding: 10px 14px;
+  font-weight: 700;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; }
+
+/* Shared Top Accessibility Bar */
+.cr-topbar {
+  background: var(--cr-surface-2);
+  border-bottom: 1px solid var(--cr-border);
+  padding: 8px 16px;
+}
+.cr-topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cr-topbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.cr-topbar-links a {
+  color: var(--cr-ink);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.cr-topbar-links a:hover, .cr-topbar-links a[aria-current="page"] {
+  background: var(--cr-surface);
+  border-color: var(--cr-border-strong);
+}
+.cr-a11y-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cr-btn-a11y {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--cr-border-strong);
+  background: var(--cr-surface);
+  color: var(--cr-ink);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.cr-btn-a11y[aria-pressed="true"] {
+  background: var(--cr-border-strong);
+  color: var(--cr-surface);
+}
+.cr-theme-group {
+  display: inline-flex;
+  border: 1px solid var(--cr-border-strong);
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--cr-surface);
+}
+.cr-theme-group button {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cr-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cr-theme-group button[aria-pressed="true"] {
+  background: var(--cr-border-strong);
+  color: var(--cr-surface);
+}
+
+/* 4-Verdict Badges (Icon + Label + High-Contrast Color) */
+.v-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.v-safe { background: var(--v-safe-bg); border: 1px solid var(--v-safe-border); color: var(--v-safe-ink); }
+.v-caution { background: var(--v-caution-bg); border: 1px solid var(--v-caution-border); color: var(--v-caution-ink); }
+.v-blocked { background: var(--v-blocked-bg); border: 1px solid var(--v-blocked-border); color: var(--v-blocked-ink); }
+.v-unverified { background: var(--v-unverified-bg); border: 1px solid var(--v-unverified-border); color: var(--v-unverified-ink); }
+
+/* Cognizant Runtime Assistant Styling (Theme-Aware for Both Light & Dark Modes!) */
+.assistant { margin-top: 28px; }
+#agent-app {
+  --ns-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ns-bg: var(--ns-bg-val);
+  --ns-fg: var(--ns-fg-val);
+  --ns-primary: #9e3018;
+  --ns-accent: #9e3018;
+  --ns-border: var(--ns-border-val);
+  --ns-panelbg: var(--ns-panelbg-val);
+  --ns-msgbg: var(--ns-msgbg-val);
+  --ns-muted: var(--ns-muted-val);
+  color: var(--ns-fg-val);
+}
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 14px;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+#agent-app .ns-chat { background: var(--ns-bg); color: var(--ns-fg); }
+#agent-app .ns-header,
+#agent-app .ns-brand,
+#agent-app .ns-settings-summary,
+#agent-app .ns-settings-body,
+#agent-app .ns-agent-card,
+#agent-app .ns-agents-panel {
+  color: var(--ns-fg);
+}
+#agent-app .ns-input {
+  background: var(--ns-panelbg);
+  color: var(--ns-fg);
+  border-color: var(--ns-border);
+}
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; color: var(--ns-fg); }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-consent { background: var(--ns-consent-bg); color: var(--ns-fg); }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+body > dialog {
+  background: var(--cr-surface);
+  color: var(--cr-ink);
+}
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em Georgia, serif; }
+body > dialog button { margin-right: 8px; min-height: 40px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.assistant-review {
+  max-width: 640px;
+  width: 90%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 2px solid var(--cr-border-strong);
+  border-radius: 10px;
+  padding: 24px;
+  font-size: 16px;
+}
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 6px 16px; margin: 14px 0; }
+.assistant-review dt { font-weight: 700; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+
+@media (max-width: 780px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

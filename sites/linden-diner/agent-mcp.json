@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "linden_diner",
+  "front_man": "linden_diner_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Web bundle."
+}

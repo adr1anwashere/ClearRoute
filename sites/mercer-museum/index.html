@@ -10,75 +10,170 @@
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <div class="smith-stripe"></div>
-  <main class="container">
-    <header class="card">
-      <div class="record-id">OPEN AGENTIC WEB PEER · MERCER HEIGHTS, NY</div>
-      <h1>✳ Mercer Modern Museum</h1>
-      <p class="muted">412 Mercer Avenue · Open Daily 10:00–18:00 · Standard Admission $18 · Free Companion Pass</p>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <section class="card" aria-labelledby="records-heading">
-      <h2 id="records-heading">Verified Accessibility Records</h2>
-      <div class="records-grid">
-        <article class="record-card">
-          <div class="record-id">MUS-ENT-01 · VERIFIED SAFE</div>
-          <h3>East Step-Free Ramp</h3>
-          <p class="muted">Zero-step automatic doors (108cm) on East Mercer Plaza. Main front facade has 6 stone stairs.</p>
-        </article>
-        <article class="record-card">
-          <div class="record-id">MUS-ELV-02 · CAUTION</div>
-          <h3>Floor 2 Elevator Cutoff</h3>
-          <p class="muted">South Gallery lift closes at 16:00 Saturday for scheduled maintenance. Visit 13:30–15:45.</p>
-        </article>
-        <article class="record-card">
-          <div class="record-id">MUS-PASS-03 · VERIFIED SAFE</div>
-          <h3>Companion &amp; Restrooms</h3>
-          <p class="muted">Free companion admission ($18 for 2 guests). Single-user accessible restrooms (96cm doors) on Floors 1 &amp; 2.</p>
-        </article>
-        <article class="record-card">
-          <div class="record-id">MUS-SEN-04 · VERIFIED SAFE</div>
-          <h3>Quiet Room 1B</h3>
-          <p class="muted">Low-light rest room on Floor 1 with two 120V power-chair charging outlets.</p>
-        </article>
+  <nav class="cr-topbar" aria-label="Mercer Heights Ecosystem & Accessibility Controls">
+    <div class="cr-topbar-inner">
+      <div class="cr-topbar-links">
+        <a href="https://clearroute-hub.pages.dev/">← ClearRoute Hub</a>
+        <a href="./" aria-current="page">✳ Museum</a>
+        <a href="https://clearroute-linden-diner.pages.dev/">Linden St. Diner</a>
+        <a href="https://clearroute-mercer-transit.pages.dev/">NYC Transit</a>
       </div>
-    </section>
-
-    <section class="card" aria-labelledby="holds-heading">
-      <h2 id="holds-heading">Simulated Timed-Entry Hold</h2>
-      <form id="hold-form" class="hold-form">
-        <label>Guest name <input name="guestName" type="text" required placeholder="Alex Rivera" /></label>
-        <label>Saturday slot
-          <select name="timeSlot">
-            <option value="10:30">10:30</option>
-            <option value="13:30" selected>13:30 (Recommended)</option>
-            <option value="15:00">15:00</option>
-            <option value="16:30">16:30 (Floor 2 lift closed)</option>
-          </select>
-        </label>
-        <label style="flex-direction: row; align-items: center; gap: 6px;">
-          <input name="companionPass" type="checkbox" checked /> Free companion pass
-        </label>
-        <button type="submit">Hold Timed Entry</button>
-      </form>
-      <p id="hold-feedback" class="muted" role="status"></p>
-      <div id="holds-list"></div>
-    </section>
-
-    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask Mercer Modern Museum</h2>
-      <p>Ask about verified step-free access, Saturday elevator hours, companion tickets, or place a simulated timed-entry hold.</p>
-      <p class="muted">Runs in your browser on your chosen LLM provider. You confirm any hold before it happens.</p>
-      <p id="assistant-status" role="status">Connecting the assistant…</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+      <div class="cr-a11y-controls">
+        <button type="button" id="btn-text-size" class="cr-btn-a11y" aria-pressed="false" title="Toggle Larger Text">A+</button>
+        <div class="cr-theme-group" role="group" aria-label="Color theme">
+          <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-mode="system" aria-pressed="true">System</button>
         </div>
-        <div data-ns-slot="settings"></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </nav>
+
+  <div class="mus-limestone">
+    <main id="main-content" class="mus-wrap">
+      <header class="mus-card mus-header">
+        <div>
+          <div class="cr-mono cr-subtle" style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;">
+            <span style="color: #e03131;">✳</span> CLEARROUTE-MERCER-MUSEUM.PAGES.DEV · INDEPENDENT AGENTIC SITE
+          </div>
+          <h1 class="cr-serif">Mercer Modern Museum</h1>
+          <p class="cr-muted" style="margin: 0;">Institute of Art &amp; Civic Design · 412 Mercer Avenue, Mercer Heights, NY · Daily 10:00 – 18:00</p>
+        </div>
+        <span class="v-badge v-safe">✓ OPEN AGENTIC WEB READY</span>
+      </header>
+
+      <section aria-labelledby="banners-heading">
+        <div class="mus-banners-label">
+          <span id="banners-heading">Click any facade banner to inspect verified building records</span>
+          <span class="cr-mono cr-subtle">4 Verified Provenance Records</span>
+        </div>
+
+        <div class="smith-grid">
+          <button type="button" class="smith-banner" data-banner="MUS-ENT-01" aria-pressed="false">
+            <div class="smith-stripe"></div>
+            <div class="smith-body" style="background: linear-gradient(155deg, #272e3b 0%, #3f282c 55%, #1e242e 100%);">
+              <svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M120 20 C160 80, 170 150, 110 230 C80 160, 90 90, 120 20Z" fill="#E03131"/>
+                <path d="M90 50 C125 100, 130 160, 85 230 C60 175, 65 110, 90 50Z" fill="#F2C14E"/>
+              </svg>
+              <span class="smith-vertical">VISIT</span>
+              <div class="smith-caption"><strong>East Ramp</strong><br/>108cm zero-step</div>
+            </div>
+            <div class="smith-footer" style="background: #e03131; color: #ffffff;">
+              <span>✳ Mercer Modern</span>
+              <span class="smith-code">ENT-01</span>
+            </div>
+          </button>
+
+          <button type="button" class="smith-banner" data-banner="MUS-ELV-02" aria-pressed="true">
+            <div class="smith-stripe"></div>
+            <div class="smith-body" style="background: linear-gradient(155deg, #242c3d 0%, #3e3347 55%, #19202d 100%);">
+              <svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx="135" cy="95" r="65" fill="#EB5E28"/>
+                <circle cx="120" cy="145" r="45" fill="#22D3EE"/>
+              </svg>
+              <span class="smith-vertical">ACCESS</span>
+              <div class="smith-caption"><strong style="color: #fde68a;">⚠ 16:00 Lift</strong><br/>Floor 2 maint.</div>
+            </div>
+            <div class="smith-footer" style="background: #e85d2a; color: #ffffff;">
+              <span>✳ Mercer Modern</span>
+              <span class="smith-code">ELV-02</span>
+            </div>
+          </button>
+
+          <button type="button" class="smith-banner" data-banner="MUS-PASS-03" aria-pressed="false">
+            <div class="smith-stripe"></div>
+            <div class="smith-body" style="background: linear-gradient(155deg, #2d2a24 0%, #4a3e26 55%, #1e1c18 100%);">
+              <svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="75" y="30" width="100" height="160" rx="50" fill="#F2C14E"/>
+                <circle cx="125" cy="120" r="38" fill="#E03131"/>
+              </svg>
+              <span class="smith-vertical">ENGAGE</span>
+              <div class="smith-caption"><strong>Free Pass</strong><br/>Companion $0</div>
+            </div>
+            <div class="smith-footer" style="background: #f0c42d; color: #1a160b;">
+              <span>✳ Mercer Modern</span>
+              <span class="smith-code" style="background: rgba(0,0,0,0.14);">PASS-03</span>
+            </div>
+          </button>
+
+          <button type="button" class="smith-banner" data-banner="MUS-SEN-04" aria-pressed="false">
+            <div class="smith-stripe"></div>
+            <div class="smith-body" style="background: linear-gradient(155deg, #16303b 0%, #1f4e5f 55%, #11222a 100%);">
+              <svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M50 180 Q120 40 190 120 L190 240 L50 240 Z" fill="#0CA6A6"/>
+                <circle cx="130" cy="80" r="32" fill="#F4A261"/>
+              </svg>
+              <span class="smith-vertical">QUIET</span>
+              <div class="smith-caption"><strong>Room 1B</strong><br/>Power &amp; rest</div>
+            </div>
+            <div class="smith-footer" style="background: #0ca6a6; color: #ffffff;">
+              <span>✳ Mercer Modern</span>
+              <span class="smith-code">SEN-04</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="mus-card mus-detail" aria-live="polite" aria-labelledby="mus-detail-title">
+        <div class="mus-detail-main">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="mus-detail-id" class="cr-mono" style="font-weight: 800; font-size: 0.85rem;">MUS-ELV-02</span>
+            <span id="mus-detail-badge" class="v-badge v-caution">⚠ CAUTION</span>
+          </div>
+          <h2 id="mus-detail-title" class="cr-serif">South Gallery Floor 2 Elevator</h2>
+          <p id="mus-detail-body" class="cr-muted" style="margin: 0;">
+            Scheduled inspection closes Floor 2 lift at 16:00 Saturday. Guests needing step-free Floor 2 access must visit before 16:00 (13:30 slot recommended).
+          </p>
+        </div>
+        <div class="cr-mono cr-muted" style="font-size: 0.78rem;">
+          <div>Bridge Read: <strong>check_museum_access</strong></div>
+          <div>Page Write: <strong>hold_timed_entry</strong> (confirm-gated)</div>
+          <div>Manifest: <a href="./agent-manifest.json" style="color: var(--cr-accent);">agent-manifest.json</a></div>
+        </div>
+      </section>
+
+      <section class="mus-card" aria-labelledby="holds-heading">
+        <h2 id="holds-heading" class="cr-serif" style="margin-top: 0;">Simulated Timed-Entry Hold</h2>
+        <p class="cr-muted" style="margin-top: 4px;">Demo holds live in browser memory only — no payment collected.</p>
+        <form id="hold-form" class="hold-form">
+          <label>Guest name
+            <input name="guestName" type="text" required placeholder="Alex Rivera" />
+          </label>
+          <label>Saturday slot
+            <select name="timeSlot">
+              <option value="10:30">10:30</option>
+              <option value="13:30" selected>13:30 (Recommended — before 16:00 lift maint.)</option>
+              <option value="15:00">15:00</option>
+              <option value="16:30">16:30 (Floor 2 lift closed)</option>
+            </select>
+          </label>
+          <label class="check-inline">
+            <input name="companionPass" type="checkbox" checked />
+            Free companion pass ($18 for 2)
+          </label>
+          <button type="submit" class="mus-btn-primary">Hold Timed Entry</button>
+        </form>
+        <p id="hold-feedback" class="cr-muted" role="status" style="margin-top: 10px;"></p>
+        <div id="holds-list"></div>
+      </section>
+
+      <section id="assistant" class="mus-card assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" class="cr-serif" style="margin-top: 0;">Ask Mercer Modern Museum</h2>
+        <p class="cr-muted">Runs in your browser on your chosen LLM provider (OpenRouter free / Otari / BYOK). You confirm any hold before it runs.</p>
+        <p id="assistant-status" role="status" class="cr-mono" style="font-size: 0.82rem;">Connecting the assistant…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

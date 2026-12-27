@@ -1,0 +1,79 @@
+{
+  "brand": "Linden St. Diner Assistant",
+  "networks": [
+    {
+      "name": "linden_diner",
+      "front_man": "linden_diner_assistant",
+      "hocon": "./linden_diner.network.json",
+      "description": "Checks verified allergen and shared-fryer kitchen protocols, step-free wheelchair booth access, and demo table holds at Linden St. Diner.",
+      "tags": [
+        "agentified-website",
+        "allergens",
+        "accessibility",
+        "diner"
+      ],
+      "sample_queries": [
+        "Which dishes are safe for severe peanut and sesame allergies with no shared fryer?",
+        "Is the Crispy Chickpea Bowl safe if I have a sesame allergy?",
+        "Can you verify a Mustard allergy for the Herb Roasted Salmon?",
+        "Reserve an accessible corner booth at 16:15 for Sam (party of 2) with Dedicated Station A prep."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Publishes read-only allergen and physical accessibility records over its action bridge; contacts no external origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "linden_diner",
+    "front_man": "linden_diner_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#c8232c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "linden_diner",
+        "front_man": "linden_diner_assistant",
+        "aliases": [
+          "linden_diner",
+          "linden_diner_assistant"
+        ],
+        "url": "linden_diner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_allergen_matrix",
+      "reserve_accessible_booth"
+    ]
+  }
+}

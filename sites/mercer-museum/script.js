@@ -1,5 +1,6 @@
 // Mercer Modern Museum — Page logic & deterministic accessibility records.
 // Shared by index.html, site-actions.js, site.js, and bridge/bridge-actions.js.
+import { initThemeControls } from "./theme-controls.js";
 
 export class App {
   static VENUE = {
@@ -211,7 +212,29 @@ export class App {
     if (typeof document === "undefined") {
       return;
     }
+    initThemeControls();
     this.renderHolds();
+
+    document.querySelectorAll("[data-banner]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rec = App.RECORDS.find((r) => r.record_id === btn.dataset.banner);
+        if (!rec) return;
+        document.querySelectorAll("[data-banner]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        const idEl = document.querySelector("#mus-detail-id");
+        const badgeEl = document.querySelector("#mus-detail-badge");
+        const titleEl = document.querySelector("#mus-detail-title");
+        const bodyEl = document.querySelector("#mus-detail-body");
+        if (idEl) idEl.textContent = rec.record_id;
+        if (titleEl) titleEl.textContent = rec.title;
+        if (bodyEl) bodyEl.textContent = rec.notes;
+        if (badgeEl) {
+          const isCaution = rec.verdict_default === "CAUTION";
+          badgeEl.className = `v-badge ${isCaution ? "v-caution" : "v-safe"}`;
+          badgeEl.textContent = isCaution ? "⚠ CAUTION" : "✓ VERIFIED SAFE";
+        }
+      });
+    });
+
     const form = document.querySelector("#hold-form");
     const feedback = document.querySelector("#hold-feedback");
     if (form) {

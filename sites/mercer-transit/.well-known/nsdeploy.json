@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mercer_transit",
+      "front_man": "mercer_transit_assistant",
+      "aliases": [
+        "mercer_transit",
+        "mercer_transit_assistant"
+      ],
+      "url": "mercer_transit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
