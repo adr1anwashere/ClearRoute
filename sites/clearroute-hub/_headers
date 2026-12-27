@@ -16,5 +16,8 @@
 /.well-known/nsdeploy-agent.json
   Access-Control-Allow-Origin: *
 
+/schema/access-allergen-v1.schema.json
+  Access-Control-Allow-Origin: *
+
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

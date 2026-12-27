@@ -5,16 +5,18 @@
       "name": "clearroute_hub",
       "front_man": "outing_coordinator",
       "hocon": "./clearroute_hub.network.json",
-      "description": "Accessible & allergy-safe outing coordinator running a multi-agent browser network across Mercer Heights peer sites with local-only privacy.",
+      "description": "Accessible & allergy-safe outing coordinator running a 4-agent browser network across Mercer Modern Museum, Linden St. Diner, and Mercer Metro Access with local-only privacy.",
       "tags": [
         "agentified-website",
         "accessibility",
+        "allergens",
         "social-good"
       ],
       "sample_queries": [
-        "Check my local profile and ask Mercer Modern Museum if Saturday at 16:30 works for a power wheelchair.",
-        "Plan a Saturday afternoon museum visit using my local profile and check for elevator traps.",
-        "Save my verified Saturday museum plan with record IDs."
+        "Plan my Saturday afternoon outing (1:00–6:30 PM) across Mercer Modern Museum, Mercer Metro Access, and Linden St. Diner using my local profile.",
+        "Check my local profile and ask Linden St. Diner which dishes are safe with strict no-shared-fryer rules.",
+        "Ask Mercer Modern Museum if Saturday at 16:30 works for a power wheelchair and check transit options.",
+        "Save my verified Saturday itinerary plan with exact cited record IDs."
       ]
     }
   ],
@@ -24,12 +26,14 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://clearroute-mercer-museum.pages.dev"
+    "https://clearroute-mercer-museum.pages.dev",
+    "https://clearroute-linden-diner.pages.dev",
+    "https://clearroute-mercer-transit.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Contacts only verified Mercer Heights peer origins in allowed_peers after explicit visitor consent."
+    "note": "Contacts only the 3 verified Mercer Heights peer origins in allowed_peers after explicit visitor consent."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -73,6 +77,7 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_local_profile",
+      "evaluate_saturday_plan",
       "save_itinerary_plan"
     ]
   }

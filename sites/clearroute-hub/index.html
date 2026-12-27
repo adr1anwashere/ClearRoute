@@ -3,51 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearRoute · Mercer Heights — Steel Thread Hub</title>
+  <title>ClearRoute · Mercer Heights — Accessible &amp; Allergy-Safe Outing Coordinator</title>
   <link rel="agent-manifest" href="./agent-manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <main class="container">
-    <header class="masthead">
-      <div class="mono">MERCER HEIGHTS EDITION · OPEN AGENTIC WEB · PHASE 1 STEEL THREAD</div>
-      <h1>CLEARROUTE</h1>
-      <p class="muted">Accessible &amp; Allergy-Safe Outing Coordinator · Browser-Local Privacy</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global Mercer Heights Ecosystem Nav + Accessibility Controls -->
+  <nav class="cr-topbar" aria-label="Mercer Heights Open Agentic Web Ecosystem & Display Settings">
+    <div class="cr-topbar-inner">
+      <div class="cr-topbar-links">
+        <a href="./" aria-current="page">ClearRoute Hub</a>
+        <a href="https://clearroute-mercer-museum.pages.dev/">✳ Peer 1: Museum</a>
+        <a href="https://clearroute-linden-diner.pages.dev/">Peer 2: Retro Diner</a>
+        <a href="https://clearroute-mercer-transit.pages.dev/">Peer 3: NYC Transit</a>
+      </div>
+      <div class="cr-a11y-controls">
+        <button type="button" id="btn-text-size" class="cr-btn-a11y" aria-pressed="false" title="Toggle Larger Text">A+</button>
+        <div class="cr-theme-group" role="group" aria-label="Color theme">
+          <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-mode="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hub-shell">
+    <!-- Iconic New Yorker–Inspired Double-Ruled Editorial Masthead -->
+    <header>
+      <div class="masthead-dateline cr-mono">
+        <span>VOL. I · MERCER HEIGHTS EDITION · SAT. DEC 27</span>
+        <span>OPEN AGENTIC WEB · 4 LIVE HTTPS ORIGINS</span>
+        <span>PRICE: $0 · BROWSER-LOCAL PRIVACY</span>
+      </div>
+      <div class="ed-double-top"></div>
+
+      <div class="masthead-main">
+        <p class="masthead-quote cr-serif">
+          “Verified step-free routes &amp; honest allergen ledgers—straight from each venue’s own open agent.”
+        </p>
+
+        <div class="masthead-center">
+          <div class="masthead-eyebrow cr-mono">THE MERCER HEIGHTS</div>
+          <h1 class="masthead-title cr-display">CLEARROUTE</h1>
+          <p class="masthead-sub cr-serif">An Accessible &amp; Allergy-Safe Pocket Dispatch for the Open Agentic Web</p>
+        </div>
+
+        <div class="masthead-cta">
+          <a class="ed-cta-link" href="#assistant">
+            <span style="width: 9px; height: 9px; border-radius: 999px; background: #16a34a;"></span>
+            Ask 4-Agent Coordinator ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="ed-double-bottom"></div>
     </header>
 
-    <section class="folio" aria-labelledby="profile-heading">
-      <div class="mono">SECTION I · LOCAL-ONLY POCKET PROFILE (0B SENT RAW)</div>
-      <h2 id="profile-heading">Your Private Profile</h2>
-      <div id="profile-readout"></div>
-      <form id="custom-need-form" class="inline-form">
-        <input id="custom-need-input" type="text" placeholder="Add custom 'Other' need (e.g. Mustard, Latex)..." />
-        <button type="submit">Add Custom Need</button>
-        <button type="button" id="clear-custom-btn" class="secondary">Clear Custom</button>
-      </form>
-    </section>
-
-    <section id="assistant" class="folio assistant" aria-labelledby="assistant-heading">
-      <div class="mono">SECTION II · MULTI-AGENT OUTING DESK (2-AGENT STEEL THREAD)</div>
-      <h2 id="assistant-heading">Ask ClearRoute</h2>
-      <p>ClearRoute coordinates with independent Mercer Heights sites (starting with Mercer Modern Museum) after your explicit consent.</p>
-      <p id="assistant-status" role="status">Connecting the assistant…</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+    <main id="main-content" class="dispatch-grid">
+      <!-- COLUMN I: Browser-Local Private Pocket Profile Folio -->
+      <aside class="ed-folio" aria-label="Your Private Browser-Local Profile">
+        <div class="ed-section-head">
+          <div>
+            <div class="ed-eyebrow cr-mono">Section I · Pocket Card</div>
+            <h2 class="cr-serif">Your Private Profile</h2>
+            <p class="cr-muted" style="margin: 4px 0 0; font-size: 0.8rem;">Kept strictly in this browser. Never uploaded to any server.</p>
+          </div>
+          <span class="ed-stamp cr-mono">LOCAL · 0B</span>
         </div>
-        <div data-ns-slot="settings"></div>
-      </div>
-    </section>
 
-    <section class="folio" aria-labelledby="saved-heading">
-      <div class="mono">SECTION III · SAVED LOCAL ITINERARIES</div>
-      <h2 id="saved-heading">Saved Plans (Browser-Local)</h2>
-      <div id="saved-plans"></div>
-    </section>
-  </main>
+        <section class="profile-block">
+          <h3 class="cr-mono">Mobility &amp; Physical Access</h3>
+          <div id="mobility-pills" class="pill-wrap"></div>
+
+          <div style="margin-top: 12px;">
+            <div class="slider-head">
+              <label for="roll-slider" class="cr-serif" style="font-weight: 700;">Max Rolling Distance</label>
+              <span id="roll-readout" class="slider-val cr-mono">400m</span>
+            </div>
+            <input id="roll-slider" type="range" min="150" max="850" step="50" value="400" style="width: 100%; accent-color: var(--cr-accent); cursor: pointer;" />
+          </div>
+        </section>
+
+        <section class="profile-block">
+          <h3 class="cr-mono">Severe Allergies</h3>
+          <div id="allergy-pills" class="pill-wrap"></div>
+
+          <div class="ed-switch-row">
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 800;">Strict Cross-Contamination</div>
+              <div class="cr-muted" style="font-size: 0.75rem;">Block shared fryers &amp; griddles</div>
+            </div>
+            <button type="button" id="toggle-strict-fryer" role="switch" aria-checked="true" aria-label="Strict Cross-Contamination" class="cr-switch"></button>
+          </div>
+        </section>
+
+        <section class="profile-block">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 class="cr-mono" style="margin: 0;">Other (Custom Need)</h3>
+            <span class="v-badge v-unverified" style="font-size: 0.68rem;">Never guesses</span>
+          </div>
+          <form id="other-form" class="other-form">
+            <input id="other-input" type="text" placeholder="Mustard, Latex, Quiet room..." aria-label="Add custom allergy or accessibility need" />
+            <button type="submit">Add</button>
+          </form>
+          <div id="custom-tags" class="pill-wrap"></div>
+          <p class="cr-muted" style="margin: 8px 0 0; font-size: 0.76rem;">
+            Uncertified custom items trigger <strong class="cr-mono">? UNVERIFIED</strong> — agents strictly refuse to guess "safe".
+          </p>
+        </section>
+
+        <section class="profile-block">
+          <div class="slider-head">
+            <label for="budget-slider" class="cr-serif" style="font-weight: 700;">Budget (2 guests)</label>
+            <span id="budget-readout" class="slider-val cr-mono">$80</span>
+          </div>
+          <input id="budget-slider" type="range" min="40" max="140" step="10" value="80" style="width: 100%; accent-color: var(--cr-accent); cursor: pointer;" />
+          <div class="ed-switch-row">
+            <span style="font-size: 0.8rem; font-weight: 700;">Apply Free Companion Pass</span>
+            <button type="button" id="toggle-companion" role="switch" aria-checked="true" aria-label="Apply Free Companion Pass" class="cr-switch"></button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- COLUMN II: The Saturday Dispatch & 4-Agent Outing Desk -->
+      <div class="center-stack">
+
+        <!-- Editor's Safety Notes (Instant Zero-Key Deterministic Traps Caught) -->
+        <section class="ed-card notes-callout" aria-labelledby="traps-heading" aria-live="polite">
+          <div class="ed-section-head" style="margin-bottom: 8px; padding-bottom: 10px;">
+            <div>
+              <div class="ed-eyebrow cr-mono">Editor’s Safety Notes · Zero-Key Truth Engine</div>
+              <h2 id="traps-heading" class="cr-serif">Traps Caught Before You Step Out</h2>
+            </div>
+            <span id="traps-count" class="v-badge v-caution">3 noted</span>
+          </div>
+          <div id="traps-list"></div>
+        </section>
+
+        <!-- Curated Saturday Itinerary -->
+        <section class="ed-folio" aria-labelledby="itin-heading" aria-live="polite">
+          <div class="ed-section-head">
+            <div>
+              <div class="ed-eyebrow cr-mono">Curated Schedule · Saturday Afternoon</div>
+              <h2 id="itin-heading" class="cr-serif">Verified Afternoon Itinerary</h2>
+            </div>
+            <div style="text-align: right;">
+              <div id="budget-summary" class="cr-mono" style="font-size: 1rem; font-weight: 900;">$70 / $80</div>
+              <div id="budget-status" class="cr-serif" style="font-style: italic; font-size: 0.8rem; font-weight: 700;">$10 under budget</div>
+            </div>
+          </div>
+          <div id="itinerary-steps"></div>
+        </section>
+
+        <!-- Section II: Live 4-Agent Browser Coordinator (#agent-app) -->
+        <section id="assistant" class="ed-folio assistant" style="margin-top: 0;" aria-labelledby="assistant-heading">
+          <div class="ed-section-head">
+            <div>
+              <div class="ed-eyebrow cr-mono">Section II · 4-Agent Browser Coordinator (MVP 0.3)</div>
+              <h2 id="assistant-heading" class="cr-serif">Ask ClearRoute Across All 3 Peer Sites</h2>
+            </div>
+            <span class="cr-mono cr-subtle" style="font-size: 0.72rem;">OpenRouter $0 / Otari / BYOK</span>
+          </div>
+
+          <p class="cr-muted" style="margin: 0 0 10px; font-size: 0.86rem;">
+            Runs <strong>4 specialist agents</strong> (Coordinator, Mobility, Allergen, Tradeoff Auditor) in your browser and contacts the 3 live Mercer Heights peer origins only after your consent.
+          </p>
+
+          <div class="demo-chips" aria-label="1-click demo prompts">
+            <button type="button" class="demo-chip" data-demo-prompt="saturday">▶ Plan Full Saturday Outing ($80)</button>
+            <button type="button" class="demo-chip" data-demo-prompt="mustard">▶ Test Custom "Mustard" → UNVERIFIED</button>
+            <button type="button" class="demo-chip" data-demo-prompt="elevator">▶ Check Museum 16:30 Elevator Trap</button>
+          </div>
+
+          <p id="assistant-status" role="status" class="cr-mono" style="font-size: 0.8rem; margin: 0 0 8px;">Connecting 4-agent coordinator…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+
+        <!-- Live Kitchen Ledger -->
+        <section class="ed-card" aria-labelledby="ledger-heading">
+          <div class="ed-section-head" style="padding-bottom: 10px;">
+            <div>
+              <div class="ed-eyebrow cr-mono">Live Deterministic Check</div>
+              <h2 id="ledger-heading" class="cr-serif">Linden St. Diner — Kitchen Ledger</h2>
+            </div>
+            <a href="https://clearroute-linden-diner.pages.dev/" target="_blank" rel="noopener noreferrer" class="cr-mono" style="font-size: 0.76rem; font-weight: 800; color: var(--cr-accent);">Visit Diner Peer →</a>
+          </div>
+          <div id="dish-matrix" class="dish-grid"></div>
+        </section>
+
+        <!-- Saved Browser-Local Plans -->
+        <section class="ed-card" aria-labelledby="saved-heading">
+          <div class="ed-section-head" style="padding-bottom: 10px;">
+            <div>
+              <div class="ed-eyebrow cr-mono">Browser-Local Notebook</div>
+              <h2 id="saved-heading" class="cr-serif">Saved Verified Plans</h2>
+            </div>
+            <button type="button" id="quick-save-plan" class="demo-chip">+ Save Current Plan Locally</button>
+          </div>
+          <div id="saved-plans" aria-live="polite"></div>
+          <p class="cr-mono cr-subtle" style="margin: 14px 0 0; font-size: 0.72rem;">
+            Open Schema: <a href="./schema/access-allergen-v1.schema.json" style="color: var(--cr-accent);">access-allergen-v1.schema.json</a> ·
+            Manifest: <a href="./agent-manifest.json" style="color: var(--cr-accent);">agent-manifest.json</a>
+          </p>
+        </section>
+      </div>
+
+      <!-- COLUMN III: Physical Perforated <safety-receipt> Web Component -->
+      <aside class="receipt-sticky" aria-label="Verified Safety and Provenance Receipt">
+        <safety-receipt id="live-safety-receipt" receipt-title="CLEARROUTE PROVENANCE" receipt-subtitle="MERCER HEIGHTS · MVP 0.3"></safety-receipt>
+      </aside>
+    </main>
+  </div>
 </body>
 </html>

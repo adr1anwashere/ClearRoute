@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clearroute-hub.pages.dev/schema/access-allergen-v1.schema.json",
+  "title": "Open Agentic Web Accessibility & Allergen Fact Schema (v1)",
+  "description": "Machine-readable, provenance-backed venue accessibility, kitchen allergen/cross-contamination protocol, and accessible transit records designed for browser-native Open Agentic Web sites.",
+  "type": "object",
+  "required": ["schema_version", "record_id", "source_origin", "record_type", "verified_at", "title"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[A-Z0-9-]+$",
+      "description": "Stable provenance identifier cited in <safety-receipt> (e.g., MUS-ELV-02, KIT-DISH-04, TRN-M14-A)."
+    },
+    "source_origin": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTPS origin of the independent agentic website publishing this record."
+    },
+    "record_type": {
+      "type": "string",
+      "enum": ["physical_access", "kitchen_dish", "transit_hop", "elevator_alert"]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["VERIFIED_SAFE", "CAUTION", "BLOCKED", "UNVERIFIED"],
+      "description": "Deterministic safety verdict computed by code (never overridden by an LLM)."
+    },
+    "physical_access": {
+      "type": "object",
+      "properties": {
+        "step_free": { "type": "boolean" },
+        "door_width_cm": { "type": "number", "minimum": 0 },
+        "knee_clearance_cm": { "type": "number", "minimum": 0 },
+        "automatic_door": { "type": "boolean" },
+        "accessible_restroom": { "type": "boolean" },
+        "restroom_door_width_cm": { "type": "number", "minimum": 0 },
+        "companion_free": { "type": "boolean" },
+        "quiet_room": { "type": "boolean" },
+        "power_chair_outlets": { "type": "integer", "minimum": 0 },
+        "elevator_maintenance_start_24h": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "elevator_maintenance_day": { "type": "string" },
+        "certified_topics": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "kitchen_dish": {
+      "type": "object",
+      "required": ["price_usd", "ingredients", "shared_fryer_allergens", "shared_prep_allergens", "dedicated_prep_surface"],
+      "properties": {
+        "price_usd": { "type": "number", "minimum": 0 },
+        "ingredients": { "type": "array", "items": { "type": "string" } },
+        "shared_fryer_allergens": { "type": "array", "items": { "type": "string" } },
+        "shared_prep_allergens": { "type": "array", "items": { "type": "string" } },
+        "dedicated_prep_surface": { "type": "boolean" },
+        "prep_station": { "type": "string" },
+        "certified_free_of": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "transit_hop": {
+      "type": "object",
+      "required": ["mode", "step_free", "roll_distance_m", "fare_usd"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["low_floor_shuttle", "subway", "direct_roll"] },
+        "route_code": { "type": "string" },
+        "exit_label": { "type": "string" },
+        "step_free": { "type": "boolean" },
+        "ramp_operational": { "type": "boolean" },
+        "wheelchair_bays": { "type": "integer", "minimum": 0 },
+        "roll_distance_m": { "type": "number", "minimum": 0 },
+        "fare_usd": { "type": "number", "minimum": 0 },
+        "departure_24h": { "type": "string" },
+        "status": { "type": "string", "enum": ["operational", "out_of_service", "delayed"] }
+      }
+    }
+  }
+}

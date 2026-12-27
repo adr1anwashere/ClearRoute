@@ -1,14 +1,14 @@
-// Mounts ClearRoute Hub's multi-agent browser runtime, consent card focus, and save confirmation dialog.
+// Mounts ClearRoute Hub's 4-agent browser runtime, consent card focus, and save confirmation dialog.
 import { App } from "./script.js";
 import { ChatFollow } from "./chat-follow.js";
 
 export class AssistantMount {
-  static GREETING = "Welcome to ClearRoute (Mercer Heights). I read your browser-local accessibility & allergy profile, ask Mercer Modern Museum for verified step-free records after your consent, and never guess on unverified needs.";
+  static GREETING = "Welcome to ClearRoute (Mercer Heights). I coordinate 4 specialist agents across Mercer Modern Museum, Linden St. Diner, and Mercer Metro Access — keeping your personal profile strictly in your browser and never guessing on unverified safety needs.";
 
   static DIALOGS = {
     save_itinerary_plan: {
       title: "Save this verified itinerary locally?",
-      sentence: "This saves the itinerary summary and cited record IDs in your browser tab only. Nothing is sent to a server.",
+      sentence: "This saves the verified itinerary summary and cited record IDs in your browser tab only. Nothing is sent to a server.",
       confirm: "Save itinerary locally",
       decline: "Don't save",
     },
@@ -31,14 +31,12 @@ export class AssistantMount {
       ChatFollow.start(document.querySelector("#agent-app"));
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Connect OpenRouter ($0 free) or paste an Otari/BYOK key in AI model settings below."
-        : "ClearRoute multi-agent coordinator connected.";
-      if (!needsKey) {
-        AssistantMount.greet();
-      }
+        ? "Zero-key Explorer is live above. Expand ⚙ AI model settings below to Connect with OpenRouter ($0 free) or Otari."
+        : "ClearRoute 4-agent coordinator connected.";
+      if (!needsKey) AssistantMount.greet();
       return booted.engine;
     } catch (error) {
-      status.textContent = "The assistant could not load. You can still inspect your local profile directly.";
+      status.textContent = "The live AI assistant could not load. Your zero-key deterministic explorer above still works fully.";
       console.error("ClearRoute assistant startup failed", error);
       return null;
     }
@@ -50,9 +48,7 @@ export class AssistantMount {
 
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (first) {
-      first.textContent = AssistantMount.GREETING;
-    }
+    if (first) first.textContent = AssistantMount.GREETING;
   }
 
   static async review(items) {
@@ -68,9 +64,7 @@ export class AssistantMount {
     const own = items.length === 1 && items[0].origin === pageOrigin;
     if (own && Object.hasOwn(AssistantMount.DIALOGS, items[0].action)) {
       const content = AssistantMount.dialogContent(items[0]);
-      if (content.refusal) {
-        throw new Error(content.refusal);
-      }
+      if (content.refusal) throw new Error(content.refusal);
       confirmed = await new Promise(AssistantMount.openDialog.bind(null, content));
     } else {
       confirmed = await AssistantMount.defaultReview(items);
@@ -91,15 +85,11 @@ export class AssistantMount {
     const cards = document.querySelectorAll("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];
     const title = card ? card.querySelector(".ns-consent-title") : null;
-    if (!title) {
-      return;
-    }
+    if (!title) return;
     card.setAttribute("role", "group");
     card.setAttribute("aria-label", title.textContent);
     const active = document.activeElement;
-    if (active && active !== document.body && !active.closest("#agent-app")) {
-      return;
-    }
+    if (active && active !== document.body && !active.closest("#agent-app")) return;
     title.tabIndex = -1;
     title.focus();
   }
@@ -120,13 +110,9 @@ export class AssistantMount {
   }
 
   static reviewDetails(action, args) {
-    if (action !== "save_itinerary_plan") {
-      return {};
-    }
+    if (action !== "save_itinerary_plan") return {};
     const check = App.page.checkSavePlan(args);
-    if (!check.ok) {
-      return { refusal: check.reason };
-    }
+    if (!check.ok) return { refusal: check.reason };
     return {
       Title: check.title,
       Summary: check.summary,

@@ -1,16 +1,17 @@
-// Registers ClearRoute Hub's browser-local actions with the agent runtime.
+// Registers ClearRoute Hub's browser-local profile, deterministic tradeoff auditor, and save actions.
 import { App } from "./script.js";
 
 class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.getLocalProfileAction());
+    actions.register(SiteActions.evaluateSaturdayPlanAction());
     actions.register(SiteActions.saveItineraryPlanAction());
   }
 
   static getLocalProfileAction() {
     return {
       name: "get_local_profile",
-      description: "Read the visitor's browser-local Accessibility & Allergy Profile (mobility needs, max rolling distance, severe allergies, strict cross-contamination flag, custom 'Other' needs, budget, companion pass), current stateVersion, and linked Mercer Heights partner URLs. Call this first before planning any outing.",
+      description: "Read the visitor's browser-local Accessibility & Allergy Profile (mobility needs, max rolling distance, severe allergies, strict cross-contamination rule, custom 'Other' needs, budget, companion pass), current stateVersion, and all 3 linked Mercer Heights peer URLs. Call this first before planning.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -18,6 +19,20 @@ class SiteActions {
         additionalProperties: false,
       },
       execute: () => App.page.getLocalProfile(),
+    };
+  }
+
+  static evaluateSaturdayPlanAction() {
+    return {
+      name: "evaluate_saturday_plan",
+      description: "Run ClearRoute's deterministic multi-constraint safety, schedule, rolling-distance, and budget tradeoff auditor against the visitor's browser-local profile. Returns exact caught traps, budget math, recommended stop sequence, and cited <safety-receipt> records.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        properties: {},
+        additionalProperties: false,
+      },
+      execute: () => App.page.evaluateCurrentPlan(),
     };
   }
 
@@ -39,13 +54,13 @@ class SiteActions {
           summary: {
             type: "string",
             maxLength: 500,
-            description: "Concise summary of verified times, entrances, safety caveats, and cost.",
+            description: "Concise summary of verified times, entrances, safety caveats, and total cost.",
           },
           citedRecords: {
             type: "array",
             maxItems: 20,
             items: { type: "string", maxLength: 40 },
-            description: "List of cited peer record IDs such as MUS-ENT-01, MUS-ELV-02.",
+            description: "List of cited peer record IDs such as MUS-ENT-01, MUS-ELV-02, KIT-DISH-04, TRN-M14-A.",
           },
           expectedVersion: {
             type: "integer",
