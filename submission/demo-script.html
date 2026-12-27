@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearRoute — 1:50 Demo Teleprompter Script</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --card: #1b1815;
+      --card-active: #251f18;
+      --border: #3a332a;
+      --accent: #e26d53;
+      --ink: #f5f0e6;
+      --muted: #b8af9e;
+      --cue-bg: #1e293b;
+      --cue-border: #38bdf8;
+      --cue-ink: #bae6fd;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --font-scale: 1;
+    }
+    html[data-mode="light"] {
+      --bg: #f4efe4;
+      --card: #fcf9f2;
+      --card-active: #fff7ed;
+      --border: #cfc5b0;
+      --accent: #9e3018;
+      --ink: #181614;
+      --muted: #524b41;
+      --cue-bg: #eaf3fb;
+      --cue-border: #0284c7;
+      --cue-ink: #0c4a6e;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sticky Teleprompter Timer Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .timer-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.65rem;
+      font-weight: 900;
+      min-width: 96px;
+      color: var(--ok);
+    }
+    .timer-readout.warn { color: var(--warn); }
+    .timer-readout.danger { color: var(--danger); }
+
+    .btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .progress-track {
+      height: 5px;
+      background: var(--border);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 200ms linear;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .prep-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .prep-card h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+    }
+    .tab-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .tab-links a {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .tab-links a:hover { border-color: var(--accent); }
+
+    .checklist {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .checklist label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    /* Script Section Cards */
+    .cue-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .cue-card.active {
+      background: var(--card-active);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(226, 109, 83, 0.25);
+    }
+    .cue-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .time-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .cue-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .do-box {
+      background: var(--cue-bg);
+      border-left: 4px solid var(--cue-border);
+      color: var(--cue-ink);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .do-box strong { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+    .say-text {
+      font-size: calc(1.38rem * var(--font-scale));
+      line-height: 1.55;
+      font-weight: 500;
+      margin: 0;
+    }
+    .say-text em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .footer-tip {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="timer-box">
+        <span id="timer" class="timer-readout">0:00</span>
+        <button id="btn-start" type="button" class="btn btn-primary">▶ Start Timer</button>
+        <button id="btn-reset" type="button" class="btn">↺ Reset</button>
+        <span style="font-size: 0.8rem; color: var(--muted);">Target: <strong>&lt; 1:52</strong> (Hard limit 2:00)</span>
+      </div>
+      <div class="controls">
+        <button id="btn-smaller" type="button" class="btn" title="Smaller script text">A−</button>
+        <button id="btn-larger" type="button" class="btn" title="Larger script text">A+</button>
+        <button id="btn-theme" type="button" class="btn">☀ Light / 🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+
+  <main>
+    <section class="prep-card">
+      <h1>ClearRoute · 1:50 Live Demo Teleprompter</h1>
+      <div style="font-size: 0.88rem; color: var(--muted);">
+        Rules check: <strong>Your real human voice</strong> · <strong>Live browser footage</strong> · <strong>No copyrighted music</strong> · <strong>Under 2:00</strong>.
+      </div>
+
+      <div class="tab-links">
+        <a href="https://clearroute-hub.pages.dev/" target="_blank" rel="noopener">Tab 1: ClearRoute Hub ↗</a>
+        <a href="https://clearroute-mercer-museum.pages.dev/" target="_blank" rel="noopener">Tab 2: Museum ↗</a>
+        <a href="https://clearroute-linden-diner.pages.dev/" target="_blank" rel="noopener">Tab 3: Retro Diner ↗</a>
+        <a href="https://clearroute-mercer-transit.pages.dev/" target="_blank" rel="noopener">Tab 4: NYC Transit ↗</a>
+      </div>
+
+      <div class="checklist">
+        <label><input type="checkbox" /> Chrome at 100% zoom, bookmarks bar hidden, all 4 tabs open in order</label>
+        <label><input type="checkbox" /> Tab 1 already connected to OpenRouter (<code>nvidia/nemotron-3.5-lightning:free</code> or <code>z-ai/glm-5.3:free</code>)</label>
+        <label><input type="checkbox" /> Mic checked — speak naturally like explaining it to a friend!</label>
+      </div>
+    </section>
+
+    <!-- BLOCK 1: 0:00 - 0:15 -->
+    <article class="cue-card" data-start="0" data-end="15">
+      <div class="cue-head">
+        <span class="time-pill">0:00 – 0:15</span>
+        <span class="cue-title">1. The Real-World Hook</span>
+      </div>
+      <div class="do-box">
+        <strong>Do on screen (Tab 1):</strong> Show ClearRoute Hub masthead + Private Profile card (<code>LOCAL · 0B</code>) + perforated <code>&lt;safety-receipt&gt;</code>. Flip <strong>Light / Dark</strong> once.
+      </div>
+      <p class="say-text">
+        “I built <em>ClearRoute</em> for my friends who live with mobility disabilities and severe food allergies. Planning one simple afternoon out is still broken: websites hide shared fryers or elevator outages, chatbots hallucinate safety, and you shouldn’t have to upload your medical profile to some corporate travel app just to go out.”
+      </p>
+    </article>
+
+    <!-- BLOCK 2: 0:15 - 0:38 -->
+    <article class="cue-card" data-start="15" data-end="38">
+      <div class="cue-head">
+        <span class="time-pill">0:15 – 0:38</span>
+        <span class="cue-title">2. Browser-Local Privacy &amp; Deterministic Safety (Zero-Key)</span>
+      </div>
+      <div class="do-box">
+        <strong>Do on screen (Tab 1):</strong> Point to <code>LOCAL · 0B</code> → toggle <strong>Strict Cross-Contamination</strong> off/on (watch <em>Crispy Chickpea Bowl</em> flip to <code>✕ BLOCKED</code>) → type <strong>Mustard</strong> into <strong>Other</strong> and click <strong>Add</strong> (watch <code>? UNVERIFIED</code> appear!), then click <code>×</code> to clear Mustard.
+      </div>
+      <p class="say-text">
+        “First, your disability and allergy profile stays <em>strictly in your browser</em> — zero servers, zero bytes sent raw. And <em>code — not an LLM — decides safety</em>. Watch what happens when I toggle strict cross-contamination: deterministic rules block a shared sesame fryer immediately. And if I type an unusual allergy like <em>Mustard</em> into Other, ClearRoute refuses to guess safe — it flags <em>UNVERIFIED</em> and tells you to confirm directly.”
+      </p>
+    </article>
+
+    <!-- BLOCK 3: 0:38 - 1:18 -->
+    <article class="cue-card" data-start="38" data-end="78">
+      <div class="cue-head">
+        <span class="time-pill">0:38 – 1:18</span>
+        <span class="cue-title">3. Live 4-Agent Cross-Origin Magic (All 4 Sites!)</span>
+      </div>
+      <div class="do-box">
+        <strong>Do on screen:</strong> Scroll to <strong>Ask ClearRoute</strong> → click <strong>▶ Plan Full Saturday Outing ($80)</strong> → pause 1s on the <strong>Cross-Origin Consent Card</strong> → click <strong>Allow</strong> → quickly flash <strong>Tab 2 (Museum)</strong>, <strong>Tab 3 (Retro Diner)</strong>, and <strong>Tab 4 (NYC Transit)</strong> for 2s each → return to <strong>Tab 1</strong> showing the cited reply!
+      </div>
+      <p class="say-text">
+        “Now let’s run our <em>4-agent browser network</em> live — on my own free OpenRouter key. ClearRoute doesn’t scrape or centralize data. With my explicit consent, it fetches published open agent networks from <em>three independent local websites</em> — Mercer Modern Museum, Linden Street Diner, and Mercer Metro Access — and runs them right inside my browser. Together, the agents catch three real traps: the museum’s Floor 2 elevator closes at 4 PM so we go there first via the East Ramp; the subway lift at Exit A is out and the 680-meter walk is too far so it adds the M14-A ramp shuttle at Exit B; and it blocks a shared sesame fryer at the diner — keeping the whole outing at <em>70 dollars under our 80-dollar budget</em>.”
+      </p>
+    </article>
+
+    <!-- BLOCK 4: 1:18 - 1:40 -->
+    <article class="cue-card" data-start="78" data-end="100">
+      <div class="cue-head">
+        <span class="time-pill">1:18 – 1:40</span>
+        <span class="cue-title">4. Provenance Receipt &amp; Reusable Community Component</span>
+      </div>
+      <div class="do-box">
+        <strong>Do on screen (Tab 1 right rail):</strong> Hover over the perforated <code>&lt;safety-receipt&gt;</code> ticket stub showing cited <code>record_id</code>s (<code>MUS-ELV-02</code>, <code>KIT-DISH-02</code>, <code>TRN-M14-A</code>) and <code>PRIVATE PROFILE SENT: 0 BYTES</code>.
+      </div>
+      <p class="say-text">
+        “Every safety claim links back to a verifiable record ID and origin inside our perforated <em>safety-receipt</em> panel — which we packaged as a zero-dependency Web Component and open JSON Schema anyone can drop into their own agentic website in two lines. All four sites run statically for <em>zero dollars</em> on Cloudflare Pages and pass the official Stage 1 conformance checker with zero warnings.”
+      </p>
+    </article>
+
+    <!-- BLOCK 5: 1:40 - 1:50 -->
+    <article class="cue-card" data-start="100" data-end="120">
+      <div class="cue-head">
+        <span class="time-pill">1:40 – 1:50</span>
+        <span class="cue-title">5. Strong Human Close</span>
+      </div>
+      <div class="do-box">
+        <strong>Do on screen (Tab 1):</strong> Scroll cleanly back up to the ClearRoute masthead &amp; Verified Itinerary. Smile and pause 1 second before stopping the recording!
+      </div>
+      <p class="say-text">
+        “That’s <em>ClearRoute</em>: open, browser-native, privacy-first, and built for real people who deserve to go out safely. Thanks for watching!”
+      </p>
+    </article>
+
+    <div class="footer-tip">
+      Pro tip: Press <strong>Space</strong> to start/pause the timer · Press <strong>R</strong> to reset.
+    </div>
+  </main>
+
+  <script>
+    let elapsed = 0;
+    let running = false;
+    let intervalId = null;
+    let scale = 1;
+
+    const timerEl = document.getElementById("timer");
+    const progressEl = document.getElementById("progress");
+    const startBtn = document.getElementById("btn-start");
+    const resetBtn = document.getElementById("btn-reset");
+    const cards = [...document.querySelectorAll(".cue-card")];
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateUI() {
+      timerEl.textContent = formatTime(elapsed);
+      timerEl.classList.toggle("warn", elapsed >= 95 && elapsed < 112);
+      timerEl.classList.toggle("danger", elapsed >= 112);
+      progressEl.style.width = `${Math.min(100, (elapsed / 110) * 100)}%`;
+
+      cards.forEach((card) => {
+        const start = Number(card.dataset.start);
+        const end = Number(card.dataset.end);
+        const isActive = running && elapsed >= start && elapsed < end;
+        card.classList.toggle("active", isActive);
+        if (isActive && elapsed === start && elapsed > 0) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+
+    function toggleTimer() {
+      if (running) {
+        clearInterval(intervalId);
+        running = false;
+        startBtn.textContent = "▶ Resume";
+      } else {
+        running = true;
+        startBtn.textContent = "⏸ Pause";
+        updateUI();
+        intervalId = setInterval(() => {
+          elapsed += 1;
+          updateUI();
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(intervalId);
+      running = false;
+      elapsed = 0;
+      startBtn.textContent = "▶ Start Timer";
+      updateUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    startBtn.addEventListener("click", toggleTimer);
+    resetBtn.addEventListener("click", resetTimer);
+
+    document.getElementById("btn-larger").addEventListener("click", () => {
+      scale = Math.min(1.6, Number((scale + 0.12).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", String(scale));
+    });
+    document.getElementById("btn-smaller").addEventListener("click", () => {
+      scale = Math.max(0.75, Number((scale - 0.12).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", String(scale));
+    });
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-mode") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-mode", next);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); toggleTimer(); }
+      if (e.key === "r" || e.key === "R") { resetTimer(); }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
